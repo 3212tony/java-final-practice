@@ -1,0 +1,5417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java 期末模擬考｜47 題 Compile Error 原題互動練習</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: #f5f7fb;
+      color: #0f172a;
+    }
+    .code-font {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .tok-kw { color: #93c5fd; font-weight: 500; }
+    .tok-type { color: #67e8f9; }
+    .tok-str { color: #86efac; }
+    .tok-num { color: #fcd34d; }
+    .tok-cmt { color: #94a3b8; font-style: italic; }
+    .line-highlight {
+      background: rgba(244, 63, 94, 0.22);
+      border-left: 3px solid #fb7185;
+      margin-left: -16px;
+      margin-right: -16px;
+      padding-left: 13px;
+      padding-right: 16px;
+      display: block;
+    }
+    .line-normal {
+      display: block;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-btn:focus-visible {
+      outline: 2px solid #4f46e5;
+      outline-offset: 2px;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div id="app" class="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
+    <!-- Top Header -->
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-5">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold mb-2">
+          <span>Java 期末模擬考 189 題原題 PDF</span>
+          <span class="w-1 h-1 rounded-full bg-indigo-400"></span>
+          <span>47 題 Compile Error 原汁原味收錄</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+          Compile Error 原題互動練習
+        </h1>
+        <p class="text-sm text-slate-600 mt-1">
+          100% 保留教授原題英文題幹、原始程式碼與行號；作答前可點「提示與反問」引導思考，作答後立即顯示觀念講解與修正寫法。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btn-shuffle" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-1.5">
+          <span aria-hidden="true">🔀</span>
+          <span id="shuffle-label">隨機順序：關</span>
+        </button>
+        <button id="btn-nav-toggle" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition">
+          題號總覽
+        </button>
+        <button id="btn-summary" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+          查看統計
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Switcher Banner -->
+    <section class="bg-white rounded-xl border border-slate-200/90 p-2 mb-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex flex-wrap sm:flex-nowrap gap-1.5 shrink-0">
+        <button id="btn-mode-original" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span aria-hidden="true">📝</span>
+          <span>老師原題（原選項）</span>
+        </button>
+        <button id="btn-mode-diagnose" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span aria-hidden="true">🔍</span>
+          <span>抓錯診斷（考原因 4 選 1）</span>
+        </button>
+      </div>
+      <p id="mode-desc" class="text-xs text-slate-500 px-2 pb-1 sm:pb-0">
+        使用教授模擬考原選項作答，搭配「提示與反問」檢查自己是否真的看懂錯因。
+      </p>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+      <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">已作答進度</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="stat-answered" class="text-2xl font-extrabold text-slate-900">0</span>
+          <span class="text-xs font-medium text-slate-400">/ <span id="stat-total">47</span></span>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">答對 / 答錯</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="stat-correct" class="text-2xl font-extrabold text-emerald-600">0</span>
+          <span class="text-slate-300">/</span>
+          <span id="stat-wrong" class="text-2xl font-extrabold text-rose-600">0</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">目前正確率</div>
+        <div class="mt-1 flex items-baseline gap-1">
+          <span id="stat-accuracy" class="text-2xl font-extrabold text-indigo-600">--</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-sm">
+        <div class="text-xs font-medium text-slate-500">連對次數</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="stat-streak" class="text-2xl font-extrabold text-amber-500">0</span>
+          <span class="text-xs font-medium text-slate-400">題</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="bg-white rounded-xl border border-slate-200/90 p-3.5 mb-5 shadow-sm">
+      <div class="flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+            <span>篩選考點：</span>
+            <button id="btn-wrong-only" type="button" class="px-2.5 py-1 rounded-md border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition font-semibold">
+              只看錯題 (<span id="wrong-count-pill">0</span>)
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-reset-ask" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-600 transition">
+              重置目前模式紀錄
+            </button>
+          </div>
+        </div>
+        <div id="reset-confirm-bar" class="hidden flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
+          <span id="reset-confirm-text">確定要清空目前模式的所有作答紀錄嗎？</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-reset-cancel" type="button" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium">取消</button>
+            <button id="btn-reset-yes" type="button" class="px-2.5 py-1 rounded bg-rose-600 text-white hover:bg-rose-700 font-semibold">確定清空</button>
+          </div>
+        </div>
+        <div id="category-bar" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Collapsible Question Navigator -->
+    <section id="nav-panel" class="hidden bg-white rounded-xl border border-slate-200/90 p-4 mb-5 shadow-sm fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-slate-800">題號快速跳轉</h2>
+        <div class="flex items-center gap-3 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>答對</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>答錯</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200"></span>未答</span>
+        </div>
+      </div>
+      <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-1.5"></div>
+    </section>
+
+    <!-- Quiz View -->
+    <main id="quiz-view" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+      <!-- Progress bar -->
+      <div class="h-1.5 w-full bg-slate-100">
+        <div id="progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%;"></div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden p-10 text-center">
+        <div class="text-4xl mb-2">🎉</div>
+        <h2 class="text-lg font-bold text-slate-800">目前篩選條件下沒有題目</h2>
+        <p class="text-sm text-slate-500 mt-1">你已經清空所有錯題，或尚未在目前模式留下錯誤紀錄。</p>
+        <button id="btn-clear-filter" type="button" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+          顯示全部 47 題
+        </button>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="question-container" class="p-5 sm:p-7">
+        <!-- Question meta -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-badge-id" class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold code-font">Question 3</span>
+            <span id="q-badge-cat" class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100 text-xs font-semibold">分類</span>
+            <span id="q-badge-mode" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">原題 PDF 逐字收錄</span>
+          </div>
+          <div class="text-xs font-semibold text-slate-500">
+            第 <span id="q-pos" class="text-slate-900">1</span> / <span id="q-filtered-total">47</span> 題
+          </div>
+        </div>
+
+        <!-- Original Question Content (Prompt + Original Code with Original Line Numbers) -->
+        <div id="q-original-body" class="space-y-3 mb-5"></div>
+
+        <!-- Socratic Hints & Concept Drawer (Available BEFORE answering!) -->
+        <div class="mb-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-hint-toggle" type="button" class="px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50/90 hover:bg-amber-100/90 text-amber-900 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+              <span aria-hidden="true">💡</span>
+              <span id="hint-toggle-label">提示與反問（引導自己抓錯）</span>
+              <span class="text-[11px] font-normal text-amber-700/80 hidden sm:inline">快捷鍵 H</span>
+            </button>
+            <span id="q-mode-prompt-badge" class="hidden text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-1.5 rounded-lg">
+              診斷題：請選出導致編譯失敗的真正原因
+            </span>
+          </div>
+
+          <div id="hint-panel" class="hidden mt-3 rounded-xl border border-amber-200/90 bg-amber-50/60 p-4 fade-in">
+            <div class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">?</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">思考反問（先照著問題檢查程式碼）</div>
+                <ol id="hint-questions-list" class="list-decimal list-inside space-y-1.5 text-sm text-amber-950 leading-relaxed"></ol>
+
+                <div class="mt-3 pt-3 border-t border-amber-200/80">
+                  <button id="btn-concept-toggle" type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline underline-offset-2">
+                    展開核心觀念解說（不暴雷選項）
+                  </button>
+                  <div id="concept-panel" class="hidden mt-2 p-3 rounded-lg bg-white/90 border border-amber-200/70 text-xs sm:text-sm text-slate-700 leading-relaxed fade-in"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="mb-2 flex items-center justify-between">
+          <div id="options-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500">答案選項（原題選項）</div>
+          <div class="text-[11px] text-slate-400 hidden sm:block">鍵盤 1–5 作答 · H 提示 · ←/→ 換題</div>
+        </div>
+        <div id="options-list" class="grid grid-cols-1 gap-2.5"></div>
+
+        <!-- Feedback Box -->
+        <div id="feedback-box" class="hidden mt-5 rounded-xl p-4 sm:p-5 border fade-in">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5"></div>
+            <div class="min-w-0 flex-1">
+              <h3 id="feedback-title" class="text-sm sm:text-base font-bold"></h3>
+              <p id="feedback-body" class="text-sm text-slate-700 leading-relaxed mt-1.5"></p>
+
+              <!-- Collapsible full detail when answered correctly -->
+              <div id="feedback-more-wrap" class="hidden mt-2.5">
+                <button id="btn-feedback-more" type="button" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2">
+                  展開完整詳解與觀念剖析
+                </button>
+                <p id="feedback-more-body" class="hidden mt-2 p-3 rounded-lg bg-white/80 border border-emerald-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed fade-in"></p>
+              </div>
+
+              <!-- Concept takeaway pill -->
+              <div id="feedback-concept-wrap" class="mt-3 p-3 rounded-lg bg-white/85 border border-slate-200/80">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1">核心觀念總結</div>
+                <p id="feedback-concept" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+
+              <!-- Correct fix code -->
+              <div id="feedback-fix-wrap" class="mt-3 hidden">
+                <div class="text-xs font-semibold text-slate-500 mb-1">正確改法參考：</div>
+                <pre id="feedback-fix" class="code-font text-xs bg-slate-900 text-emerald-300 rounded-lg px-3.5 py-2.5 overflow-x-auto"></pre>
+              </div>
+
+              <div id="feedback-extra" class="mt-3 pt-3 border-t border-black/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button id="btn-prev" type="button" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            ← 上一題
+          </button>
+          <div class="text-xs text-slate-400 hidden sm:block">
+            答錯會自動加入「只看錯題」清單
+          </div>
+          <button id="btn-next" type="button" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+            下一題 →
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Summary View -->
+    <section id="summary-view" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">作答統計與弱點分析</h2>
+          <p id="summary-subtitle" class="text-sm text-slate-500 mt-1">依照 8 大編譯錯誤考點分類，快速找出最常中招的陷阱。</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-practice-wrong" type="button" class="px-3.5 py-2 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 transition">
+            立刻複習錯題
+          </button>
+          <button id="btn-back-quiz" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">
+            回到答題畫面
+          </button>
+        </div>
+      </div>
+
+      <div id="summary-cat-list" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'java_compile_error_quiz_v2';
+      const CATEGORIES = ["全部", "型別與窄化轉型", "變數未初始化", "方法 / return / 簽章", "static 與 private 權限", "final 與唯讀屬性", "作用域 Scope", "布林與型別混用", "肉眼細節與語法陷阱"];
+      const QUESTIONS = [
+  {
+    "id": "Q3",
+    "num": 3,
+    "cat": "布林與型別混用",
+    "origAns": "e. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following code?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "public class jpyu01"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "   {"
+          },
+          {
+            "num": 7,
+            "text": "        char ch = 65;"
+          },
+          {
+            "num": 8,
+            "text": "boolean bvalue = true;"
+          },
+          {
+            "num": 9,
+            "text": "System.out.print(ch+true);"
+          },
+          {
+            "num": 10,
+            "text": "   }"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 65",
+      "b. 66",
+      "c. Atrue",
+      "d. B",
+      "e. compiler error"
+    ],
+    "origCorrect": 4,
+    "diagOptions": [
+      "char 不可與 boolean（true）做 + 運算",
+      "char 不能直接用 System.out.print() 輸出",
+      "true 必須寫成大寫 True 才能編譯",
+      "char 變數必須宣告成 static 才能印出"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "第 9 行的 ch + true 中，兩邊的資料型別分別是什麼？",
+      "在 Java 裡，boolean 可以和數值型別（包含 char）直接做 + 運算嗎？如果左邊是 String 結果又會一樣嗎？"
+    ],
+    "concept": "Java 的 boolean 是獨立型別，完全不能轉成 0/1，也不能和 char、int 等數值做算術運算；只有當 + 號其中一邊是 String 時，boolean 才會被轉成字串 \"true\"/\"false\" 串接。",
+    "explainRight": "沒錯！在 Java 中 boolean 是獨立型別，不能跟 char 或任何數值型別做算術相加（+），只有在「+ 字串」時才會轉成字串串接。",
+    "explainWrong": "這題的致命傷在於 char + true：Java 不像 C/C++ 會把 true 當成 1，boolean 不能參與算術加法。若要接在一起印出，必須加入字串 \"\"（例如 ch + \"\" + true）。",
+    "fix": "System.out.print(ch + \"\" + true); // 合法，輸出 Atrue"
+  },
+  {
+    "id": "Q6",
+    "num": 6,
+    "cat": "型別與窄化轉型",
+    "origAns": "c. Compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following program?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "public class jpyu01"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "public static void main(String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "{"
+          },
+          {
+            "num": 7,
+            "text": "        int iv = 3;"
+          },
+          {
+            "num": 8,
+            "text": "char ch;"
+          },
+          {
+            "num": 9,
+            "text": "ch = 'h'+iv;"
+          },
+          {
+            "num": 10,
+            "text": "System.out.print(ch);"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 106",
+      "b. 107",
+      "c. Compiler error",
+      "d.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 2,
+    "diagOptions": [
+      "單引號 'h' 不能跟任何數字相加",
+      "含非 final 變數 iv，運算結果提升為 int，不可直接指派給 char",
+      "iv 沒有加上 f 後綴，導致型別不符",
+      "System.out.print() 不能直接印 char"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "第 9 行的 'h' + iv 裡，iv 有加上 final 修飾嗎？",
+      "當一個 char 和一個非 final 的 int 變數相加時，運算結果的型別會是什麼？可以直接塞回 char 嗎？"
+    ],
+    "concept": "char 與 int 運算會自動型別提升（numeric promotion）成 int。只要運算式裡含有非 final 的變數，編譯器就無法在編譯期確定值是否超出 char 範圍（0~65535），因此不能隱含窄化回 char。",
+    "explainRight": "抓得很準！只要運算式裡包含非 final 的 int 變數（iv），整個結果就是 int，塞回較小的 char 必須強制轉型 (char)。對照 Q36 的 'B' + 3 因為都是常數，所以合法！",
+    "explainWrong": "這題不是不能加數字，而是因為 iv 是「非 final 變數」，編譯器無法保證結果在 char 範圍內，會將 'h' + iv 提升為 int，直接塞給 char 就會編譯錯誤。",
+    "fix": "char ch = (char) ('h' + iv); // 強制轉型成 char 才合法"
+  },
+  {
+    "id": "Q13",
+    "num": 13,
+    "cat": "方法 / return / 簽章",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "  public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     int x;"
+          },
+          {
+            "num": 9,
+            "text": "     x = A();"
+          },
+          {
+            "num": 10,
+            "text": "     System.out.print(x);"
+          },
+          {
+            "num": 11,
+            "text": "     A();"
+          },
+          {
+            "num": 12,
+            "text": "  }"
+          },
+          {
+            "num": 13,
+            "text": "  public static void A()"
+          },
+          {
+            "num": 14,
+            "text": "  {"
+          },
+          {
+            "num": 15,
+            "text": "     for(int x=0;x<4;x++)"
+          },
+          {
+            "num": 16,
+            "text": "        System.out.print(x);"
+          },
+          {
+            "num": 17,
+            "text": "  }"
+          },
+          {
+            "num": 18,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "方法名稱不能用單一大寫英文字母 A",
+      "main 內不能呼叫其他方法",
+      "A() 回傳型別為 void（無回傳值），不可指派給變數 x",
+      "A() 沒有宣告任何參數，所以呼叫失敗"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "看一下第 13 行方法 A() 的回傳型別宣告是什麼？",
+      "如果一個方法沒有回傳任何值，第 9 行寫 x = A(); 編譯器要拿什麼值存進 x？"
+    ],
+    "concept": "回傳型別為 void 的方法不產生任何值，只能單獨作為敘述呼叫（例如 A();），不能放在賦值右側（x = A();）或當作運算式的一部分。",
+    "explainRight": "正確！void 代表「不回傳任何值」，所以不能把 A() 當成有值的運算式去指派給 x，直接寫成獨立一行 A(); 呼叫即可。",
+    "explainWrong": "方法名稱合法、main 也能呼叫 static 無參數方法。真正的錯誤是第 5 行：A() 是 void 方法，根本沒有回傳值可以塞進 int x 裡。",
+    "fix": "A(); // 直接呼叫，不要指派給變數"
+  },
+  {
+    "id": "Q14",
+    "num": 14,
+    "cat": "作用域 Scope",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "    public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "    {"
+          },
+          {
+            "num": 8,
+            "text": "      for(int i=0; i<10; i++)"
+          },
+          {
+            "num": 9,
+            "text": "{"
+          },
+          {
+            "num": 10,
+            "text": "  if(i == 6) break;"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          },
+          {
+            "num": 12,
+            "text": "      System.out.print(i);"
+          },
+          {
+            "num": 13,
+            "text": "    }"
+          },
+          {
+            "num": 14,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "for 迴圈內不能使用 break",
+      "i 宣告在 for 括號內，離開迴圈區塊後找不到變數 i",
+      "for 迴圈條件必須寫成 i <= 5",
+      "int i 必須初始化為 1 而非 0"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      12
+    ],
+    "hints": [
+      "變數 i 是在哪一行、哪一個區塊裡宣告的？",
+      "當第 8~11 行的 for 迴圈結束後，第 12 行的 System.out.print(i); 還看得到 i 嗎？"
+    ],
+    "concept": "在 for (int i = 0; ...) 括號內宣告的迴圈控制變數，作用域（Scope）僅限於該 for 迴圈本體，離開大括號後該識別字即不存在。",
+    "explainRight": "完全正確！for (int i = 0; ...) 的 i 生命週期只在 for 迴圈內，出了大括號就失效。想在外面印 i，要把 int i; 移到 for 外面（對照 Q188）。",
+    "explainWrong": "break 用在 for 迴圈完全合法。這題考的是 Scope（作用域）：i 是在 for 括號裡面宣告的區域變數，跑到第 6 行時已經被銷毀，所以編譯器找不到符號 i。",
+    "fix": "int i;\nfor (i = 0; i < 5; i++) {\n  if (i == 3) break;\n}\nSystem.out.print(i); // 合法，輸出 3"
+  },
+  {
+    "id": "Q17",
+    "num": 17,
+    "cat": "布林與型別混用",
+    "origAns": "d. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following Java code?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "class jpyu"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "{"
+          },
+          {
+            "num": 7,
+            "text": "int x=5,  y=6,  z=7,  p=6,  q=7;"
+          },
+          {
+            "num": 8,
+            "text": "if (x-y+z)"
+          },
+          {
+            "num": 9,
+            "text": "   System.out.print(p);"
+          },
+          {
+            "num": 10,
+            "text": "else"
+          },
+          {
+            "num": 11,
+            "text": "   System.out.print(q);"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 6",
+      "b. 7",
+      "c. 67",
+      "d. compiler error",
+      "e.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "Java 的 if 條件必須為 boolean，不可直接放 int 運算式",
+      "if 裡面一次最多只能用兩個變數運算",
+      "字串 \"OK\" 必須用單引號 'OK'",
+      "x, y, z 必須分三行宣告"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      8
+    ],
+    "hints": [
+      "第 8 行 if (x - y + z) 括號裡的運算結果是什麼型別？",
+      "Java 的 if 條件式允許用「非 0 代表 true」這種 C/C++ 的寫法嗎？"
+    ],
+    "concept": "Java 的 if / while / for 條件式嚴格要求必須是 boolean 型別（true 或 false），不接受任何 int 或數值運算式。",
+    "explainRight": "沒錯！Java 嚴格規定 if(...) 的條件結果只能是 boolean（true/false），不像 C 語言把非 0 當成 true。",
+    "explainWrong": "多變數同行宣告與雙引號字串都完全合法。這題錯在 Java 不允許拿整數運算式 x - y + z 直接當 if 條件，必須改成比較式（如 != 0 或 > 0）。",
+    "fix": "if (x - y + z != 0) {\n  System.out.print(\"OK\");\n}"
+  },
+  {
+    "id": "Q18",
+    "num": 18,
+    "cat": "static 與 private 權限",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 3,
+            "text": "{"
+          },
+          {
+            "num": 4,
+            "text": "        int q=1;"
+          },
+          {
+            "num": 5,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "{"
+          },
+          {
+            "num": 7,
+            "text": "mcu.toolB();"
+          },
+          {
+            "num": 8,
+            "text": "}"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          },
+          {
+            "num": 10,
+            "text": "class mcu"
+          },
+          {
+            "num": 11,
+            "text": "{"
+          },
+          {
+            "num": 12,
+            "text": "int q=3;"
+          },
+          {
+            "num": 13,
+            "text": "void toolA()"
+          },
+          {
+            "num": 14,
+            "text": "{"
+          },
+          {
+            "num": 15,
+            "text": "System.out.print(q);"
+          },
+          {
+            "num": 16,
+            "text": "}"
+          },
+          {
+            "num": 17,
+            "text": "static void toolB()"
+          },
+          {
+            "num": 18,
+            "text": "{"
+          },
+          {
+            "num": 19,
+            "text": "System.out.print(q);"
+          },
+          {
+            "num": 20,
+            "text": "}"
+          },
+          {
+            "num": 21,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the output after compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "成員變數名稱不能只用單一字母 q",
+      "static 方法 toolB() 不可直接存取非靜態成員變數 q",
+      "toolB() 必須有回傳型別 int",
+      "類別裡不能同時有成員變數跟方法"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      19
+    ],
+    "hints": [
+      "第 17 行的 toolB() 有加上哪個關鍵字？而第 12 行的 int q = 3; 有加嗎？",
+      "呼叫 mcu.toolB() 時有建立任何 mcu 物件嗎？沒有物件的話，它找得到實體變數 q 嗎？"
+    ],
+    "concept": "static 方法屬於類別本身，執行時不需要建立物件實體，因此無法直接存取同類別的非靜態（instance）成員變數或方法。",
+    "explainRight": "正確！static 方法屬於類別，不需要 new 物件就能呼叫，但非 static 的 q 要等 new 物件後才存在，所以不能直接存取。解法是把 q 改成 static 或透過物件存取。",
+    "explainWrong": "命名 q 或 void 回傳都沒問題。真正關鍵是 static 限制：靜態方法不能直接抓「非靜態」的成員變數或方法。",
+    "fix": "static int q = 3; // 把成員變數也加上 static"
+  },
+  {
+    "id": "Q25",
+    "num": 25,
+    "cat": "作用域 Scope",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "    public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "    {"
+          },
+          {
+            "num": 8,
+            "text": "      for(int i=0; i<10; i++)"
+          },
+          {
+            "num": 9,
+            "text": "{"
+          },
+          {
+            "num": 10,
+            "text": "  if(i == 6) break;"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          },
+          {
+            "num": 12,
+            "text": "int iv = 10;"
+          },
+          {
+            "num": 13,
+            "text": "      System.out.print(i+iv);"
+          },
+          {
+            "num": 14,
+            "text": "    }"
+          },
+          {
+            "num": 15,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "String args[ ] 的中括號不能放在 args 後面",
+      "iv 應該宣告在 for 迴圈裡面",
+      "i 宣告於 for 迴圈內，離開迴圈後 i+iv 找不到變數 i",
+      "if(i == 6) 少了大括號所以無法編譯"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      13
+    ],
+    "hints": [
+      "觀察第 8 行宣告的變數 i，它的存活範圍到哪一行就結束了？",
+      "第 13 行要印出 i + iv，這兩個變數在該行都還有效嗎？"
+    ],
+    "concept": "for 迴圈標頭內宣告的變數（for(int i=0; ...)）僅在迴圈內有效；若迴圈結束後仍需使用，必須在 for 之前先宣告 int i;。",
+    "explainRight": "對！這跟 Q14 是同一家族的必考題。args[ ] 寫法合法、單行 if 也可以省略大括號，唯獨 i 已經超出 for 的作用域了。",
+    "explainWrong": "別被 String args[ ] 或單行 if 騙到！Java 都允許那樣寫。真正的錯誤在第 7 行：i 只活在 for 迴圈的大括號裡面，外面寫 i+iv 編譯器直接報錯。",
+    "fix": "int i;\nfor(i=0; i<10; i++) {\n  if(i == 6) break;\n}\nint iv = 10;\nSystem.out.print(i+iv); // 合法，輸出 16"
+  },
+  {
+    "id": "Q44",
+    "num": 44,
+    "cat": "變數未初始化",
+    "origAns": "a. Compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class jpyu"
+          },
+          {
+            "num": 3,
+            "text": "{"
+          },
+          {
+            "num": 4,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "int x;"
+          },
+          {
+            "num": 7,
+            "text": "System.out.print(x+1);"
+          },
+          {
+            "num": 8,
+            "text": "}"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          },
+          {
+            "num": 10,
+            "text": "class mcu"
+          },
+          {
+            "num": 11,
+            "text": "{"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the output after compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a. Compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "main 內不能宣告 int 變數",
+      "局部變數（區域變數）x 沒有預設值，未初始化就直接讀取",
+      "int 變數不能用 System.out.print 印出",
+      "x 必須宣告成 final 才能列印"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      7
+    ],
+    "hints": [
+      "第 6 行的 int x; 是宣告在類別層級（成員變數），還是 main 方法裡面（區域變數）？",
+      "Java 會幫方法內的區域變數自動填入預設值 0 嗎？"
+    ],
+    "concept": "類別的成員變數（field）有預設值（int 為 0），但方法內的區域變數（local variable）沒有預設值，未初始化就讀取一定編譯失敗。",
+    "explainRight": "答對了！這是 189 題的超高頻送分陷阱（Q44, Q73, Q83, Q91 連續考）。區域變數一定要先給初值；只有類別成員變數與陣列元素才有預設值 0。",
+    "explainWrong": "別混淆「成員變數」和「區域變數」：寫在 main 或方法裡的區域變數 Java 不會自動幫你填 0，沒賦值就讀取一定編譯錯誤。",
+    "fix": "int x = 0;\nSystem.out.print(x);"
+  },
+  {
+    "id": "Q46",
+    "num": 46,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class jpyu01 {"
+          },
+          {
+            "num": 3,
+            "text": " public static void main (String[ ] args) {"
+          },
+          {
+            "num": 4,
+            "text": "    byte ah=5;"
+          },
+          {
+            "num": 5,
+            "text": "    int k=200;"
+          },
+          {
+            "num": 6,
+            "text": "    ah = ah + 100;"
+          },
+          {
+            "num": 7,
+            "text": "    e = e +ah;"
+          },
+          {
+            "num": 8,
+            "text": "System.out.print(e);"
+          },
+          {
+            "num": 9,
+            "text": " }"
+          },
+          {
+            "num": 10,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the output after compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "ah + 100 運算結果為 int 不能直接存回 byte，且變數 e 未宣告",
+      "byte 型別的數值不能大於 50",
+      "System.out.print() 不接受變數當參數",
+      "byte 變數不能做加法運算"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      6,
+      7
+    ],
+    "hints": [
+      "先看第 6 行：byte ah 加整數常數 100 後，運算結果是什麼型別？能直接存回 byte 嗎？",
+      "再看第 7 行：變數 e 在這支程式裡有宣告過型別嗎？"
+    ],
+    "concept": "本題藏了兩個編譯錯誤：① byte 與 int 做 + 運算會提升為 int，無法直接指定回 byte；② 使用未宣告的識別字 e。",
+    "explainRight": "沒錯！byte 做加法時會自動提升為 int，所以 ah = ah + 100 必須強制轉型 (byte)(ah + 100)；同時這題的 e 也沒有宣告過，雙重編譯錯誤。",
+    "explainWrong": "byte 的範圍是 -128 到 127，10+100=110 本身沒溢位，真正報錯原因是 Java 整數運算會提升成 int，無法直接指派回 byte，且題目印出未宣告的變數 e。",
+    "fix": "byte ah = 10;\nah = (byte)(ah + 100);\nSystem.out.print(ah);"
+  },
+  {
+    "id": "Q50",
+    "num": 50,
+    "cat": "型別與窄化轉型",
+    "origAns": "d. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class jpyu01 {"
+          },
+          {
+            "num": 3,
+            "text": "public static void main(String[ ] args) {"
+          },
+          {
+            "num": 4,
+            "text": "   final short s2 = 1; //1"
+          },
+          {
+            "num": 5,
+            "text": "   final char c2 = 1; //2"
+          },
+          {
+            "num": 6,
+            "text": "   short s1 = 1; //3"
+          },
+          {
+            "num": 7,
+            "text": "   char c1 = 1; //4"
+          },
+          {
+            "num": 8,
+            "text": "   byte b1 = s1+1; //5"
+          },
+          {
+            "num": 9,
+            "text": "   byte b2 = c1+1; //6"
+          },
+          {
+            "num": 10,
+            "text": "   byte b3 = s2+1; //7"
+          },
+          {
+            "num": 11,
+            "text": "   byte b4 = c2+1; //8"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the program ?"
+      }
+    ],
+    "origOptions": [
+      "a. 0",
+      "b. 1",
+      "c. 4",
+      "d.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "s2 加上 final 後反而不能做加法",
+      "s1+1 與 c1+1 含非 final 變數，提升為 int 無法直接指派給 byte",
+      "short 與 char 不能用來宣告區域變數",
+      "byte 變數不能儲存數值 2"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      8,
+      9
+    ],
+    "hints": [
+      "比較 //1、//2 與 //3、//4 的宣告，差別在於哪一個修飾字？",
+      "同樣都是「變數 + 1 存進 byte」，為什麼 //7、//8 會過，而 //5、//6 會被編譯器擋下來？"
+    ],
+    "concept": "short/char + 1 會提升為 int。若變數加上 final（編譯期常數），編譯器可直接算出結果 2 並在 byte 範圍（-128~127）內允許隱含窄化；非 final 變數（s1、c1）則一律編譯失敗。",
+    "explainRight": "觀念很穩！這題完美對比了有無 final 的差異：非 final 的 s1、c1 運算後變成 int，會編譯錯誤；但 final short s2 = 1 是編譯期常數，只要結果在 -128..127 內就可以直接塞進 byte。",
+    "explainWrong": "恰恰相反！加了 final 的 s2 + 1 是唯一合法的（第 7 行）。第 4、5 行因為 s1 和 c1 不是 final，編譯器會把它們當成一般整數運算（型別為 int），不能直接塞進 byte。",
+    "fix": "byte b1 = (byte)(s1 + 1);\nbyte b2 = (byte)(c1 + 1);\nbyte b3 = s2 + 1; // final 常數合法"
+  },
+  {
+    "id": "Q56",
+    "num": 56,
+    "cat": "肉眼細節與語法陷阱",
+    "origAns": "d. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "    public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "    {"
+          },
+          {
+            "num": 8,
+            "text": "      int[ ][ ] m=new int[4][4];"
+          },
+          {
+            "num": 9,
+            "text": "          for(int i=1;i<=4;i++)"
+          },
+          {
+            "num": 10,
+            "text": "              for(int j=1;j<=4;j++)"
+          },
+          {
+            "num": 11,
+            "text": "                 m[i-1][j-1]=i*j;"
+          },
+          {
+            "num": 12,
+            "text": "          System.out.print(m[2][3]++m[2][2]);"
+          },
+          {
+            "num": 13,
+            "text": "    }"
+          },
+          {
+            "num": 14,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 6",
+      "b. 12",
+      "c. 9",
+      "d. compiler error",
+      "e.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "二維陣列不能直接用大括號給初值",
+      "m[2][3] 超出陣列索引範圍",
+      "m[2][3]++m[2][2] 語法錯誤，++ 與 m[2][2] 之間缺少運算子",
+      "sum 不能存二維陣列元素的總和"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      12
+    ],
+    "hints": [
+      "把眼睛放大看第 12 行的括號裡面：m[2][3]++m[2][2] 中間有幾個加號？",
+      "Java 會把連續兩個加號 ++ 解讀成什麼運算子？後面直接接 m[2][2] 合法嗎？"
+    ],
+    "concept": "詞法分析採「最長匹配（maximal munch）」，++ 會先被解析為遞增運算子，導致 m[2][3]++ 與後方的 m[2][2] 之間缺少二元運算子（應寫成 m[2][3]++ + m[2][2] 或 m[2][3] + m[2][2]）。",
+    "explainRight": "眼力超好！這題是老師最陰險的肉眼陷阱之一：少打一個 +（應該要寫 m[2][3]++ + m[2][2] 或 m[2][3] + m[2][2]）。",
+    "explainWrong": "陣列長度是 3 列 4 欄，所以 m[2][3] 和 m[2][2] 都沒有越界！問題出在中間的「++」被解析成後置遞增運算子，後面緊接著 m[2][2] 中間少了二元運算子 +。",
+    "fix": "int sum = m[2][3] + m[2][2]; // 或 m[2][3]++ + m[2][2];"
+  },
+  {
+    "id": "Q57",
+    "num": 57,
+    "cat": "肉眼細節與語法陷阱",
+    "origAns": "d. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "class Orange {"
+          },
+          {
+            "num": 5,
+            "text": "public static void main(String args[ ]) {"
+          },
+          {
+            "num": 6,
+            "text": "   byte b = 0;"
+          },
+          {
+            "num": 7,
+            "text": "   switch(b) {"
+          },
+          {
+            "num": 8,
+            "text": "   case 0:"
+          },
+          {
+            "num": 9,
+            "text": "      System.out.print(\"zero \");"
+          },
+          {
+            "num": 10,
+            "text": "      break;"
+          },
+          {
+            "num": 11,
+            "text": "   case 100:"
+          },
+          {
+            "num": 12,
+            "text": "      System.out.print(\"100 \");"
+          },
+          {
+            "num": 13,
+            "text": "      break;"
+          },
+          {
+            "num": 14,
+            "text": "   case 1000:"
+          },
+          {
+            "num": 15,
+            "text": "      System.out.print(\"1000 \");"
+          },
+          {
+            "num": 16,
+            "text": "   break;"
+          },
+          {
+            "num": 17,
+            "text": "   default: System.out.print(\"Default \");"
+          },
+          {
+            "num": 18,
+            "text": "   }"
+          },
+          {
+            "num": 19,
+            "text": "}"
+          },
+          {
+            "num": 20,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. zero",
+      "b. 100",
+      "c. 1000",
+      "d.compiler error",
+      "e.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "switch 的括號內不能放 byte 型別變數",
+      "case 1000: 超出 byte 的數值範圍（-128～127）",
+      "每個 case 後面不能寫 break",
+      "switch 裡面強制一定要有 default"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      14
+    ],
+    "hints": [
+      "第 6 行 switch(b) 傳入的變數 b 是什麼型別？它的合法數值範圍是多少？",
+      "往下掃每一個 case 的常數值，有沒有哪個數字已經超出 byte 的範圍？"
+    ],
+    "concept": "byte 的範圍是 -128 到 127。switch 的所有 case 常數都必須能放進 switch 運算式的型別範圍內，case 1000 超出 byte 上限會造成編譯錯誤。",
+    "explainRight": "正確！Java 規定 switch 是 byte 時，所有 case 的常數都必須落在 -128..127 裡面，1000 直接爆表導致編譯錯誤。",
+    "explainWrong": "switch 完全支援 byte、short、char、int、String，而且不寫 default 也是合法的。真正出錯的是 case 1000:，超出 byte 的最大值 127。",
+    "fix": "int b = 10; // 或把 case 1000 改到 -128..127 範圍內"
+  },
+  {
+    "id": "Q58",
+    "num": 58,
+    "cat": "肉眼細節與語法陷阱",
+    "origAns": "d. None of these",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "{"
+          },
+          {
+            "num": 8,
+            "text": "int[ ] list = {0,  5,  10,  15,  20};"
+          },
+          {
+            "num": 9,
+            "text": "int j;"
+          },
+          {
+            "num": 10,
+            "text": "for (j = 0; j <= 5; j++)"
+          },
+          {
+            "num": 11,
+            "text": "System.out.print(list[j] + \" \");"
+          },
+          {
+            "num": 12,
+            "text": "System.out.print();"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          },
+          {
+            "num": 14,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 0 1 2 3 4",
+      "b. 0 5 10 15 20",
+      "c. 0, 5, 10, 15, 20",
+      "d. None of these"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "System.out.print(); 沒有無參數版本，會編譯錯誤（且 j<=5 會越界）",
+      "for 迴圈內不能用變數名 j",
+      "陣列名稱必須超過一個字元",
+      "print() 只能印出字串不能印整數"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      12
+    ],
+    "hints": [
+      "先看第 12 行：System.out.print(); 括號裡沒有放任何參數，System.out.print 有無參數版本嗎？（別和 println 搞混！）",
+      "另外順便檢查第 10 行的 j <= 5，陣列長度為 5，合法索引最大只到多少？"
+    ],
+    "concept": "PrintStream 的 println() 有無參數版本（輸出換行），但 print() 沒有無參數版本，所以第 12 行會直接編譯失敗；選項中沒有 compiler error，故官方正解為 d. None of these。",
+    "explainRight": "答對！這題原答是 None of these，關鍵就在 System.out.print(); 不能不帶參數（println(); 才可以空行不帶參數）！另外 j<=5 也會在執行期越界。",
+    "explainWrong": "變數名 j 或陣列名 a 都合法，print() 也能印整數。只有 println() 可以不傳參數來換行，System.out.print(); 不傳參數一定會編譯錯誤！",
+    "fix": "for (int j = 0; j < a.length; j++) {\n  System.out.print(a[j]);\n}\nSystem.out.println(); // 換行要用 println()"
+  },
+  {
+    "id": "Q65",
+    "num": 65,
+    "cat": "方法 / return / 簽章",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class Aihara {"
+          },
+          {
+            "num": 3,
+            "text": "int w, s;"
+          },
+          {
+            "num": 4,
+            "text": "Aihara() {"
+          },
+          {
+            "num": 5,
+            "text": "w = 60;"
+          },
+          {
+            "num": 6,
+            "text": "s = 50;"
+          },
+          {
+            "num": 7,
+            "text": "}"
+          },
+          {
+            "num": 8,
+            "text": "Aihara(int X, int Y) {"
+          },
+          {
+            "num": 9,
+            "text": "w = X;"
+          },
+          {
+            "num": 10,
+            "text": "s = Y;"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          },
+          {
+            "num": 13,
+            "text": "public class jpyu {"
+          },
+          {
+            "num": 14,
+            "text": "public static void main(String[ ] argv){"
+          },
+          {
+            "num": 15,
+            "text": "Aihara p = new Aihara(40);"
+          },
+          {
+            "num": 16,
+            "text": "System.out.print(p.w + p.s);"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          },
+          {
+            "num": 18,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "建構子不能被重載（Overloading）",
+      "Aihara 只有 0 參數與 2 參數建構子，沒有 Aihara(int) 建構子",
+      "類別名稱 Aihara 必須全大寫",
+      "new 物件時一定要先宣告 static"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      15
+    ],
+    "hints": [
+      "看一下 Aihara 類別裡總共定義了哪幾個建構子？它們分別接收幾個參數？",
+      "第 15 行寫 new Aihara(40) 傳了幾個參數？類別裡找得到對應的建構子嗎？"
+    ],
+    "concept": "建構子呼叫必須完全匹配已定義的參數個數與型別。Aihara 只有 0 參數與 2 參數建構子，不存在單一 int 參數建構子，因此 new Aihara(40) 編譯失敗。",
+    "explainRight": "正確！呼叫建構子必須對應到相同參數數量與型別的版本，Aihara 沒定義 1 個 int 參數的建構子，所以 new Aihara(10) 直接編譯失敗。",
+    "explainWrong": "建構子非常適合重載！這題只是因為 Aihara 裡只有 0 參數與 2 參數兩種建構子，呼叫端卻傳了 1 個參數，找不到對應的建構子。",
+    "fix": "Aihara a = new Aihara(); // 或 new Aihara(10, 20);"
+  },
+  {
+    "id": "Q66",
+    "num": 66,
+    "cat": "肉眼細節與語法陷阱",
+    "origAns": "e. Compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "Consider the following statements."
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "String sentence;"
+          },
+          {
+            "num": 4,
+            "text": "int length1;"
+          },
+          {
+            "num": 5,
+            "text": "sentence = \"Today is Wednesday.\";"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the value of length1 after the following statement executes?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 7,
+            "text": "length1 = sentence.length;"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 16",
+      "b. 17",
+      "c. 19",
+      "d. 20",
+      "e. Compiler error"
+    ],
+    "origCorrect": 4,
+    "diagOptions": [
+      "String 變數名稱不能用 sentence",
+      "字串內容有空白所以無法計算長度",
+      "String 取長度是方法 sentence.length()，漏了括號",
+      "必須先 import java.lang.String"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      7
+    ],
+    "hints": [
+      "sentence 的型別是陣列（Array）還是字串（String）？",
+      "在 Java 裡，取「陣列長度」和取「String 長度」的寫法，哪一個要加小括號 ()？"
+    ],
+    "concept": "陣列長度是唯讀屬性 arr.length（無括號）；String 長度是方法 str.length()（必加括號）。對 String 寫 .length 會找不到欄位而編譯錯誤。",
+    "explainRight": "必背區分：陣列是「屬性」arr.length（沒括號），String 是「方法」s.length()（有括號）。這題忘記加括號直接編譯錯誤！",
+    "explainWrong": "java.lang 會自動匯入，空白也能算進長度。最常搞混的陷阱就是這組：陣列用 .length，字串用 .length()！",
+    "fix": "System.out.print(sentence.length()); // 輸出 10"
+  },
+  {
+    "id": "Q69",
+    "num": 69,
+    "cat": "static 與 private 權限",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class jpyu"
+          },
+          {
+            "num": 3,
+            "text": "{"
+          },
+          {
+            "num": 4,
+            "text": "   int x=8;"
+          },
+          {
+            "num": 5,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "{"
+          },
+          {
+            "num": 7,
+            "text": "   mcu myobj = new mcu();"
+          },
+          {
+            "num": 8,
+            "text": "   myobj.toolA();"
+          },
+          {
+            "num": 9,
+            "text": "   myobj.toolB();"
+          },
+          {
+            "num": 10,
+            "text": "}"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          },
+          {
+            "num": 12,
+            "text": "class mcu"
+          },
+          {
+            "num": 13,
+            "text": "{"
+          },
+          {
+            "num": 14,
+            "text": "   int r=6;"
+          },
+          {
+            "num": 15,
+            "text": "   private void toolA()"
+          },
+          {
+            "num": 16,
+            "text": "   {"
+          },
+          {
+            "num": 17,
+            "text": "   r++;"
+          },
+          {
+            "num": 18,
+            "text": "System.out.print(r);"
+          },
+          {
+            "num": 19,
+            "text": "   }"
+          },
+          {
+            "num": 20,
+            "text": "   public void toolB()"
+          },
+          {
+            "num": 21,
+            "text": "   {"
+          },
+          {
+            "num": 22,
+            "text": "System.out.print(r);"
+          },
+          {
+            "num": 23,
+            "text": "   }"
+          },
+          {
+            "num": 24,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the output after compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "toolA() 是 mcu 的 private 方法，不可從其他類別 jpyu 呼叫",
+      "jpyu 裡面不能 new 其他類別的物件",
+      "同一個檔案不能寫兩個 class",
+      "toolA() 沒有寫程式碼所以報錯"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      8
+    ],
+    "hints": [
+      "第 15 行 mcu 類別裡的 toolA() 前面加上了哪個存取修飾詞？",
+      "第 8 行是在哪一個類別裡呼叫 myobj.toolA()？外部類別能呼叫 private 方法嗎？"
+    ],
+    "concept": "private 成員只能在「宣告它的那個類別內部」存取。jpyu 是另一個類別，即使建立了 mcu 物件，也無法呼叫 mcu 的 private 方法 toolA()。",
+    "explainRight": "完全正確！private 僅限「同一個類別內部」存取。反陷阱提醒：如果 main 寫在 mcu 自己裡面，就能合法呼叫 private toolA()（對照 Q100、Q159）。",
+    "explainWrong": "同一個檔案可以有多個 class（但最多只能有一個 public class），也可以 new 其他類別。問題是 toolA() 被標記為 private，外部類別 jpyu 無權呼叫。",
+    "fix": "void toolA() { } // 移除 private（改 default 或 public）"
+  },
+  {
+    "id": "Q72",
+    "num": 72,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following code?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "   {"
+          },
+          {
+            "num": 7,
+            "text": "String str = \"hello\";"
+          },
+          {
+            "num": 8,
+            "text": "int u = 7,  w = 10;"
+          },
+          {
+            "num": 9,
+            "text": "str = 7+6;"
+          },
+          {
+            "num": 10,
+            "text": "System.out.print(str+u+w);"
+          },
+          {
+            "num": 11,
+            "text": "   }"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "String 變數不能先初始化成空字串 \"\"",
+      "7 + 6 是 int，不可直接指派給 String 型別的 str",
+      "String 變數被賦值後不能再改",
+      "必須用 str.equals() 才能指定新字串"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "第 9 行 str = 7 + 6; 等號左邊的 str 是什麼型別？右邊的 7 + 6 算出來是什麼型別？",
+      "右邊沒有任何雙引號字串參與運算，Java 會自動把 int 13 轉成 String 嗎？"
+    ],
+    "concept": "7 + 6 是純整數加法，結果為 int（13）。Java 不會把 int 自動轉型為 String 物件，因此無法直接指定給 String 變數 str。",
+    "explainRight": "沒錯！只有當表達式裡有字串出現（如 \"\" + 7 + 6 或 String.valueOf(7 + 6)）時，結果才會是 String；純數字相加 7 + 6 還是 int。",
+    "explainWrong": "String 變數可以重新指派（空字串 \"\" 也很常見），.equals() 是用來「比較」不是用來「指派」。錯在 int 無法直接塞給 String。",
+    "fix": "str = \"\" + (7 + 6); // 或 String.valueOf(7 + 6);"
+  },
+  {
+    "id": "Q73",
+    "num": 73,
+    "cat": "變數未初始化",
+    "origAns": "c. Compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class jpyu"
+          },
+          {
+            "num": 3,
+            "text": "{"
+          },
+          {
+            "num": 4,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "int x;"
+          },
+          {
+            "num": 7,
+            "text": "System.out.print(x+1);"
+          },
+          {
+            "num": 8,
+            "text": "}"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the output after compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a. 0",
+      "b. 1",
+      "c. Compiler error",
+      "d. none of above"
+    ],
+    "origCorrect": 2,
+    "diagOptions": [
+      "x 與 y 不能在相鄰兩行宣告",
+      "局部變數 x 未初始化即參與運算",
+      "y 不能在宣告時直接做加法",
+      "x 必須是 double 才能加 5"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      7
+    ],
+    "hints": [
+      "第 6 行的 int x; 是區域變數還是類別成員變數？",
+      "在執行第 7 行 x + 1 之前，x 有被指定過任何初始值嗎？"
+    ],
+    "concept": "方法內的區域變數（local variable）沒有預設值，編譯器會執行明確賦值檢查（definite assignment），未初始化就讀取一定報錯。",
+    "explainRight": "對！不管你是直接印 x 還是拿 x 去算 x + 5，只要是未初始化的區域變數，編譯器一律直接擋下（同 Q44、Q83、Q91）。",
+    "explainWrong": "這題跟宣告位置無關，真正的錯誤是「區域變數 x 沒給初值」就被拿來算 x + 5。在方法內，變數不會自動變 0。",
+    "fix": "int x = 0;\nint y = x + 5;"
+  },
+  {
+    "id": "Q78",
+    "num": 78,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     int fv;"
+          },
+          {
+            "num": 9,
+            "text": "     fv=Q(9.2);"
+          },
+          {
+            "num": 10,
+            "text": "     System.out.print(fv);"
+          },
+          {
+            "num": 11,
+            "text": "  }"
+          },
+          {
+            "num": 12,
+            "text": "  public static int Q(float fv)"
+          },
+          {
+            "num": 13,
+            "text": "  {"
+          },
+          {
+            "num": 14,
+            "text": "     int value = fv*3;"
+          },
+          {
+            "num": 15,
+            "text": "     return value;"
+          },
+          {
+            "num": 16,
+            "text": "  }"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "9.2 是 double 不可傳給 float fv，且 fv * 3 為 float 不可直接存給 int",
+      "方法名稱不能用單一字母 Q",
+      "float 參數不能乘以整數 3",
+      "return 不能回傳變數"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      9,
+      14
+    ],
+    "hints": [
+      "先看第 9 行：字面值 9.2 預設是 float 還是 double？能直接傳給 float fv 參數嗎？",
+      "再看第 14 行：float fv 乘以 3 的結果是什麼型別？能直接指定給 int value 嗎？"
+    ],
+    "concept": "Java 小數常數預設為 double，不能直接窄化傳給 float 參數（需寫 9.2f）；此外 float * int 的結果是 float，也不能不經強制轉型直接指定給 int。",
+    "explainRight": "雙殺陷阱一次抓出！小數字面值 9.2 預設是 double（要寫 9.2f）；而且方法裡 fv * 3 也是 float，不能直接塞進 int value。",
+    "explainWrong": "命名 Q 和回傳變數都完全合法。真正的問題是「窄化轉型」：double 9.2 不能直接塞進 float，float fv*3 也不能直接塞進 int。",
+    "fix": "int value = (int)(fv * 3);\n// 呼叫時改寫 Q(9.2f);"
+  },
+  {
+    "id": "Q82",
+    "num": 82,
+    "cat": "型別與窄化轉型",
+    "origAns": "e. Compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu01"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "{"
+          },
+          {
+            "num": 8,
+            "text": "int iv;"
+          },
+          {
+            "num": 9,
+            "text": "iv = \"a\"+2;"
+          },
+          {
+            "num": 10,
+            "text": "System.out.print(iv);"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. c",
+      "b. d",
+      "c. 99",
+      "d. 98",
+      "e. Compiler error"
+    ],
+    "origCorrect": 4,
+    "diagOptions": [
+      "\"a\" 不能跟數字 2 做 + 運算",
+      "\"a\" + 2 結果是 String（\"a2\"），不可直接指派給 int",
+      "int 變數名稱不能叫 x",
+      "字串必須用單引號 'a' 才合法"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "注意第 9 行是雙引號 \"a\" + 2，而不是單引號 'a' + 2！",
+      "字串 \"a\" 加上整數 2 後，運算結果是什麼型別？能存進 int iv 嗎？"
+    ],
+    "concept": "雙引號 \"a\" 是 String，String + int 會進行字串串接得到 \"a2\"（String 型別），無法指定給 int；只有單引號 'a' + 2 才會用 ASCII 97 + 2 算出 int 99。",
+    "explainRight": "對！一旦出現雙引號字串 \"a\"，+ 就會變成字串串接，結果是 \"a2\"（String），不能存進 int。注意如果改成單引號 'a' + 2（字元），結果才是整數 99！",
+    "explainWrong": "\"a\" + 2 本身是合法的字串串接（得到 \"a2\"），錯在你要把 String \"a2\" 硬塞給 int x。",
+    "fix": "String x = \"a\" + 2; // 若要算 ASCII 碼，寫 int x = 'a' + 2;"
+  },
+  {
+    "id": "Q83",
+    "num": 83,
+    "cat": "變數未初始化",
+    "origAns": "c. Compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class jpyu"
+          },
+          {
+            "num": 3,
+            "text": "{"
+          },
+          {
+            "num": 4,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "int x;"
+          },
+          {
+            "num": 7,
+            "text": "System.out.print(x);"
+          },
+          {
+            "num": 8,
+            "text": "}"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          },
+          {
+            "num": 10,
+            "text": "class mcu"
+          },
+          {
+            "num": 11,
+            "text": "{"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the output after compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a. 0",
+      "b. 1",
+      "c. Compiler error",
+      "d. none of above"
+    ],
+    "origCorrect": 2,
+    "diagOptions": [
+      "if 條件不能直接寫常數 true",
+      "局部變數 x 未初始化即讀取使用",
+      "System.out.print() 不能寫在 if 裡面",
+      "main 內不能有 if 區塊"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      7
+    ],
+    "hints": [
+      "第 6 行在 main 方法裡宣告了 int x;，但後面有給它初值嗎？",
+      "即使程式裡多了另一個空的 class mcu，會影響區域變數 x 需要初始化的規則嗎？"
+    ],
+    "concept": "區域變數 x 在讀取前未初始化，編譯器會直接報 variable x might not have been initialized。",
+    "explainRight": "沒錯！一樣是「區域變數沒有預設值」的核心考點（Q44, Q73, Q83, Q91 同系列）。看到方法內的變數沒給初值就被讀取，直接秒選 Compiler error。",
+    "explainWrong": "if (true) 在 Java 語法完全合法。真正卡關的是變數 x 沒有賦值就直接被 System.out.print(x) 讀取。",
+    "fix": "int x = 0;\nif (true) {\n  System.out.print(x);\n}"
+  },
+  {
+    "id": "Q86",
+    "num": 86,
+    "cat": "方法 / return / 簽章",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     double value;"
+          },
+          {
+            "num": 9,
+            "text": " System.out.print( showA(2, 3) );"
+          },
+          {
+            "num": 10,
+            "text": "     value=showA(8, 4);"
+          },
+          {
+            "num": 11,
+            "text": "     System.out.print(value);"
+          },
+          {
+            "num": 12,
+            "text": "  }"
+          },
+          {
+            "num": 13,
+            "text": "  public static void showA(int x,  int y)"
+          },
+          {
+            "num": 14,
+            "text": "  {"
+          },
+          {
+            "num": 15,
+            "text": "     return x+y;"
+          },
+          {
+            "num": 16,
+            "text": "  }"
+          },
+          {
+            "num": 17,
+            "text": "  public static double showA(int m,  int n)"
+          },
+          {
+            "num": 18,
+            "text": "  {"
+          },
+          {
+            "num": 19,
+            "text": "     return m*n;"
+          },
+          {
+            "num": 20,
+            "text": "  }"
+          },
+          {
+            "num": 21,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "void 方法卻寫 return x+y;，且與下方 double showA(int, int) 參數簽章重複",
+      "showA 的參數不能同時有 x 跟 y",
+      "return 後面不能寫加法運算",
+      "double 方法不能回傳整數相加"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      15,
+      17
+    ],
+    "hints": [
+      "先看第 13~15 行：宣告為 void 的方法裡可以寫 return x + y; 嗎？",
+      "再比較第 13 行和第 17 行的參數列：兩個 showA 都收 (int, int)，只靠回傳型別不同能構成方法重載（Overloading）嗎？"
+    ],
+    "concept": "本題有雙重編譯錯誤：① void 方法不可回傳數值；② 方法重載（Overloading）只看「方法名稱 + 參數列型別/個數」，不能僅靠回傳型別區分兩個相同參數簽章的方法。",
+    "explainRight": "抓到兩個經典地雷！第一，void 不能 return 數值；第二，方法重載只看「參數列」，不能只改回傳型別而維持一樣的 (int, int)。",
+    "explainWrong": "double 方法回傳 int 運算結果（自動轉型）是合法的！真正的錯誤是 void 不能回傳值，以及兩個 showA 參數型別完全相同（無法重載）。",
+    "fix": "public static int showA(int x, int y) {\n  return x + y;\n}\npublic static double showA(double x, double y) {\n  return x + y;\n}"
+  },
+  {
+    "id": "Q88",
+    "num": 88,
+    "cat": "方法 / return / 簽章",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "  public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     int x;"
+          },
+          {
+            "num": 9,
+            "text": "     x = A();"
+          },
+          {
+            "num": 10,
+            "text": "     System.out.print(x)"
+          },
+          {
+            "num": 11,
+            "text": "  }"
+          },
+          {
+            "num": 12,
+            "text": "  public static void A()"
+          },
+          {
+            "num": 13,
+            "text": "  {"
+          },
+          {
+            "num": 14,
+            "text": "     int x=5;"
+          },
+          {
+            "num": 15,
+            "text": "  }"
+          },
+          {
+            "num": 16,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "A() 為 void 不可指派給 x，且方法內敘述缺少分號",
+      "void 方法內不能呼叫 System.out.print",
+      "A() 必須宣告成 private",
+      "main 一定要寫在最上面"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      9,
+      10
+    ],
+    "hints": [
+      "第 12 行的方法 A() 回傳型別是 void，第 9 行寫 x = A(); 合理嗎？",
+      "再仔細掃一下第 10 行 System.out.print(x) 的行尾，是不是少了什麼標點符號？"
+    ],
+    "concept": "本題包含兩處編譯錯誤：① 不能把 void 方法的呼叫結果指定給 int 變數 x；② 第 10 行句尾漏掉分號 ;。",
+    "explainRight": "好眼力！這題跟 Q124 是雙胞胎：第 2 行少一個分號，加上第 5 行把 void 方法指派給 int x，兩個都是編譯錯誤。",
+    "explainWrong": "Java 允許 main 寫在類別的任何位置，void 方法也可以印東西。錯誤是「漏寫分號」＋「void 方法沒有回傳值卻指派給 x」。",
+    "fix": "public static void A() {\n  System.out.print(\"A\");\n}\n// 呼叫端直接寫 A();"
+  },
+  {
+    "id": "Q91",
+    "num": 91,
+    "cat": "變數未初始化",
+    "origAns": "c. Compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class jpyu"
+          },
+          {
+            "num": 3,
+            "text": "{"
+          },
+          {
+            "num": 4,
+            "text": "public static void main (String args[ ])"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "int x, w=5;"
+          },
+          {
+            "num": 7,
+            "text": "System.out.print(x+1+w);"
+          },
+          {
+            "num": 8,
+            "text": "}"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the output after compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a. 6",
+      "b. 5",
+      "c. Compiler error",
+      "d. none of above"
+    ],
+    "origCorrect": 2,
+    "diagOptions": [
+      "x = x + 1 在 Java 裡面是不合法的寫法",
+      "局部變數 x 未初始化即讀取使用",
+      "應該寫成 x += 1 才合法",
+      "main 內不能修改區域變數的值"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      7
+    ],
+    "hints": [
+      "仔細看第 6 行：int x, w = 5; 是讓 x 和 w 都等於 5，還是只有 w 等於 5？",
+      "那第 7 行讀取 x + 1 + w 時，x 的狀態是什麼？"
+    ],
+    "concept": "int x, w = 5; 僅初始化了 w，區域變數 x 仍處於未初始化狀態，第 7 行讀取 x 時直接觸發編譯錯誤。",
+    "explainRight": "正確！就算改成 x += 1 或 x++，只要局部變數 x 還沒先給初值，編譯器一樣不放行。",
+    "explainWrong": "x = x + 1 本身完全合法（跟 x += 1 效果一樣），前提是 x 必須先有初始值！沒初始化直接讀取一定編譯錯誤。",
+    "fix": "int x = 0;\nx = x + 1;"
+  },
+  {
+    "id": "Q107",
+    "num": 107,
+    "cat": "static 與 private 權限",
+    "origAns": "c. Compiler error.",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class Test {"
+          },
+          {
+            "num": 3,
+            "text": "private int i = 1;"
+          },
+          {
+            "num": 4,
+            "text": "void modifyMember(int i) {"
+          },
+          {
+            "num": 5,
+            "text": "this.i = i;"
+          },
+          {
+            "num": 6,
+            "text": "}"
+          },
+          {
+            "num": 7,
+            "text": "void show() {"
+          },
+          {
+            "num": 8,
+            "text": "System.out.print(\"Member-i：\" + i);"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          },
+          {
+            "num": 10,
+            "text": "}"
+          },
+          {
+            "num": 11,
+            "text": "public class jpyuMember {"
+          },
+          {
+            "num": 12,
+            "text": "public static void main(String argv[ ]) {"
+          },
+          {
+            "num": 13,
+            "text": "Test a = new Test();"
+          },
+          {
+            "num": 14,
+            "text": "a.modifyMember(20);"
+          },
+          {
+            "num": 15,
+            "text": "a.show();"
+          },
+          {
+            "num": 16,
+            "text": "a.i = 40;"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          },
+          {
+            "num": 18,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a. Member-i：1",
+      "b. Member-i：20",
+      "c. Compiler error.",
+      "d. Runtime error.",
+      "e. None of the Above"
+    ],
+    "origCorrect": 2,
+    "diagOptions": [
+      "不能用 new Test() 建立其他類別的物件",
+      "試圖從外部類別 jpyuMember 直接存取 Test 的 private int i",
+      "成員變數名稱不能叫做 i",
+      "40 超過 private 變數的範圍"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      16
+    ],
+    "hints": [
+      "看第 3 行：Test 類別裡的 i 前面加了什麼存取修飾詞？",
+      "第 14 行透過 a.modifyMember(20) 修改 i 沒問題，那第 16 行在 jpyuMember 類別直接寫 a.i = 40; 行得通嗎？"
+    ],
+    "concept": "private 成員變數 i 只能在 Test 類別內部存取；外部類別（jpyuMember）只能透過非 private 的方法（如 modifyMember）間接操作，直接存取 a.i 會編譯失敗。",
+    "explainRight": "沒錯！private 屬性只能透過 Test 自己的 public 方法（例如 setter）修改，外部類別直接寫 a.i = 40 一定編譯錯誤（Q138、Q164 同題型）。",
+    "explainWrong": "變數名 i 沒問題，private 也沒有數值上限。關鍵是存取權限：jpyuMember 不是 Test，不能直接碰 Test 的 private 成員。",
+    "fix": "// 在 Test 類別內提供 public void setI(int v) { this.i = v; }\n// 呼叫端改寫 a.setI(40);"
+  },
+  {
+    "id": "Q111",
+    "num": 111,
+    "cat": "final 與唯讀屬性",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class Maya {"
+          },
+          {
+            "num": 3,
+            "text": "static final int height = 10;"
+          },
+          {
+            "num": 4,
+            "text": "}"
+          },
+          {
+            "num": 5,
+            "text": "public class StaticFinal {"
+          },
+          {
+            "num": 6,
+            "text": "public static void main(String[ ] argv){"
+          },
+          {
+            "num": 7,
+            "text": "Maya xa = new Maya();"
+          },
+          {
+            "num": 8,
+            "text": "xa.height = 20;"
+          },
+          {
+            "num": 9,
+            "text": "System.out.print(xa.height);"
+          },
+          {
+            "num": 10,
+            "text": "}"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "height 被宣告為 final 常數，不可重新賦值為 20",
+      "Box 類別不能沒有建構子",
+      "xa 物件名稱不能用兩個小寫字母",
+      "int height 必須宣告成 static"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      8
+    ],
+    "hints": [
+      "看第 3 行：height 的宣告除了 static 之外，還多加了哪一個關鍵字？",
+      "加上該關鍵字後，第 8 行還能執行 xa.height = 20; 重新賦值嗎？"
+    ],
+    "concept": "被宣告為 final 的變數即為常數，一旦初始化完成（height = 10）就不可再次指派新值，第 8 行試圖修改會導致編譯錯誤。",
+    "explainRight": "正確！只要變數前面加上 final，初始化之後就鎖定唯讀，任何重新賦值都會立刻編譯錯誤。",
+    "explainWrong": "沒寫建構子 Java 會自動補預設無參建構子。這題真正的錯誤是 height 有 final 修飾詞，不能再寫 xa.height = 20;。",
+    "fix": "int height = 10; // 若需要修改，移除 final"
+  },
+  {
+    "id": "Q112",
+    "num": 112,
+    "cat": "final 與唯讀屬性",
+    "origAns": "d. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following code?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "public class jpyu01"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "   {"
+          },
+          {
+            "num": 7,
+            "text": "final float rate;"
+          },
+          {
+            "num": 8,
+            "text": "        rate=0.0325f;"
+          },
+          {
+            "num": 9,
+            "text": "        rate=0.028f;"
+          },
+          {
+            "num": 10,
+            "text": "System.out.print(rate);"
+          },
+          {
+            "num": 11,
+            "text": "   }"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 0.028",
+      "b. 0.028f",
+      "c. 0.0325f",
+      "d. compiler error",
+      "e. none of above"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "final 變數必須在宣告的同一行就賦值",
+      "float 常數的數值不能小於 1",
+      "final float rate 不可重複賦值第二次",
+      "rate 必須使用大寫 RATE 才能編譯"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "第 7 行宣告 final float rate; 時沒有立刻給值（blank final），第 8 行第一次賦值是合法的嗎？",
+      "那第 9 行又寫了一次 rate = 0.028f;，final 變數可以被賦值幾次？"
+    ],
+    "concept": "blank final 區域變數允許先宣告、後初始化，但「最多只能賦值一次」。第 9 行進行第二次賦值會觸發編譯錯誤。",
+    "explainRight": "細節觀念滿分！final 變數允許「先宣告、後賦值一次」，但絕不允許賦值「第二次」（Q157 同題）。",
+    "explainWrong": "「先宣告、再賦值一次」是合法的（第 1–2 行沒錯），大小寫也只是慣例不會報錯。真正炸掉的是第 3 行：對同一個 final 變數做了第二次賦值。",
+    "fix": "final float rate = 0.05f; // 只賦值一次，不重複改寫"
+  },
+  {
+    "id": "Q115",
+    "num": 115,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "public static void main(String[ ] args) {"
+          },
+          {
+            "num": 7,
+            "text": "   short vp = 23;"
+          },
+          {
+            "num": 8,
+            "text": "   byte vq = vp+12;"
+          },
+          {
+            "num": 9,
+            "text": "   char vw = 31;"
+          },
+          {
+            "num": 10,
+            "text": "   byte vz = vw+16;"
+          },
+          {
+            "num": 11,
+            "text": "   System.out.print(vp*vq+vw*vz);"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "vp + 12 與 vw + 16 會自動提升為 int，不可直接指派回 byte",
+      "不能在同一行宣告兩個 byte 變數",
+      "byte 變數不能做加法運算",
+      "12 與 16 必須寫成 12b 和 16b"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      8,
+      10
+    ],
+    "hints": [
+      "第 7、9 行的 vp（short）和 vw（char）有加 final 嗎？",
+      "當非 final 的 short 或 char 加上整數後，運算結果會自動提升成什麼型別？能直接存進 byte 嗎？"
+    ],
+    "concept": "Java 中比 int 小的整數型別（byte、short、char）參與算術運算時都會自動提升為 int。因 vp、vw 非 final，vp+12 與 vw+16 皆為 int，無法直接指定給 byte。",
+    "explainRight": "抓得超穩！Java 沒有 b 後綴，且只要 byte/short/char 參與 + 運算（且含非 final 變數），結果就會變成 int，必須手動強制轉型 (byte)。",
+    "explainWrong": "同行宣告兩個 byte 完全合法，Java 也沒有 12b 這種寫法。錯誤在於 vp + 12 的運算型別是 int，塞回 byte 必須強轉。",
+    "fix": "vp = (byte)(vp + 12);\nvw = (byte)(vw + 16);"
+  },
+  {
+    "id": "Q117",
+    "num": 117,
+    "cat": "變數未初始化",
+    "origAns": "e. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "class  jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "public static void main(String[ ] args)"
+          },
+          {
+            "num": 7,
+            "text": "{"
+          },
+          {
+            "num": 8,
+            "text": "int x[ ] = new int[ ]{4, 3, 6, 1, 3};"
+          },
+          {
+            "num": 9,
+            "text": "int y[ ] = new int[ ]{5, 3, 1, 2};"
+          },
+          {
+            "num": 10,
+            "text": "                System.out.print(x.length);"
+          },
+          {
+            "num": 11,
+            "text": "                System.out.print(y.length);"
+          },
+          {
+            "num": 12,
+            "text": "int z[ ] = new int[ ]{2, 3, 61, 1, 4, 3};"
+          },
+          {
+            "num": 13,
+            "text": "int w[ ];"
+          },
+          {
+            "num": 14,
+            "text": "                System.out.print(z.length);"
+          },
+          {
+            "num": 15,
+            "text": "                System.out.print(w.length);"
+          },
+          {
+            "num": 16,
+            "text": "}"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 5460",
+      "b. 546",
+      "c. 657",
+      "d. 435",
+      "e.      compiler error"
+    ],
+    "origCorrect": 4,
+    "diagOptions": [
+      "int w[]; 的中括號只能寫在 int 後面",
+      "陣列變數 w 未初始化（未 new）就直接讀取 w.length",
+      "陣列取長度必須寫成 w.length()",
+      "System.out.print 不能印出 length"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      15
+    ],
+    "hints": [
+      "比較第 8、9、12 行和第 13 行的陣列宣告：x、y、z 都有 new int[]{...}，那 w 呢？",
+      "第 15 行去存取 w.length 時，區域變數 w 有被初始化過嗎？"
+    ],
+    "concept": "陣列變數本質上是參考型別的區域變數，宣告 int w[]; 尚未初始化（連 null 都沒指派），直接存取 w.length 會在編譯期就被擋下（不是執行期 NullPointerException）。",
+    "explainRight": "正確！宣告陣列 int w[]; 只是建立了一個空標籤，還沒配記憶體（new int[...]），在方法內直接讀 w.length 會被編譯器擋下。",
+    "explainWrong": "int w[]; 與 int[] w; 都是合法寫法，陣列取長度也的確是 .length（沒括號）。錯在局部陣列變數 w 完全沒有初始化！",
+    "fix": "int w[] = new int[5];\nSystem.out.print(w.length); // 合法，輸出 5"
+  },
+  {
+    "id": "Q122",
+    "num": 122,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     int n;"
+          },
+          {
+            "num": 9,
+            "text": "     n=M(9.2);"
+          },
+          {
+            "num": 10,
+            "text": " n += M(20);"
+          },
+          {
+            "num": 11,
+            "text": " n = M(2)+12;"
+          },
+          {
+            "num": 12,
+            "text": "     System.out.print( n );"
+          },
+          {
+            "num": 13,
+            "text": "     System.out.print(M(4));"
+          },
+          {
+            "num": 14,
+            "text": "  }"
+          },
+          {
+            "num": 15,
+            "text": "  public static int M(int n)"
+          },
+          {
+            "num": 16,
+            "text": "  {"
+          },
+          {
+            "num": 17,
+            "text": "     n = 3;"
+          },
+          {
+            "num": 18,
+            "text": "     return 2*n;"
+          },
+          {
+            "num": 19,
+            "text": "  }"
+          },
+          {
+            "num": 20,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "void 方法不能有 int 參數",
+      "M(9.2) 傳入 double 給 int 參數，窄化轉型編譯錯誤",
+      "方法名稱 M 必須至少兩個字元",
+      "9.2 必須用雙引號括起來"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "看第 15 行方法 M(int n) 要求接收什麼型別的參數？",
+      "第 9 行呼叫 M(9.2) 傳進去的是什麼型別？Java 會自動把小數無條件捨去轉成 int 嗎？"
+    ],
+    "concept": "9.2 是 double 型別，將 double 傳給 int 參數屬於窄化轉換（narrowing conversion），Java 不會自動截斷小數，必須明確強制轉型（如 M((int)9.2)）才能編譯。",
+    "explainRight": "沒錯！Java 呼叫方法時只會自動「放大轉型」（如 int 傳給 double），不會自動「縮小轉型」（double 傳給 int），必須自己強制轉型 (int) 9.2。",
+    "explainWrong": "void 方法有參數非常正常。這題的錯誤是型別不符：9.2 是 double，無法直接塞進只接受 int 的 M(int x)。",
+    "fix": "M((int) 9.2); // 或將參數型別改為 double"
+  },
+  {
+    "id": "Q124",
+    "num": 124,
+    "cat": "方法 / return / 簽章",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "  public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     int x;"
+          },
+          {
+            "num": 9,
+            "text": "     x = A();"
+          },
+          {
+            "num": 10,
+            "text": "     System.out.print(x)"
+          },
+          {
+            "num": 11,
+            "text": "  }"
+          },
+          {
+            "num": 12,
+            "text": "  public static void A()"
+          },
+          {
+            "num": 13,
+            "text": "  {"
+          },
+          {
+            "num": 14,
+            "text": "     for(int x=0;x<4;x++)"
+          },
+          {
+            "num": 15,
+            "text": "        System.out.print(x);"
+          },
+          {
+            "num": 16,
+            "text": "  }"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "A() 為 void 不可指派給 x，且第 2 行缺少分號",
+      "main 內不能宣告名為 x 的變數",
+      "\"MCU\" 必須先存成 String 變數才能印出",
+      "A() 方法必須寫在 main 下方"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      9,
+      10
+    ],
+    "hints": [
+      "第 12 行的 A() 是 void 方法，第 9 行寫 x = A(); 合法嗎？",
+      "再檢查一下第 10 行 System.out.print(x) 的結尾少了什麼？"
+    ],
+    "concept": "與 Q88 同屬雙重編譯錯誤：① void 方法不能指定給變數 x；② 第 10 行少了結尾分號 ;。",
+    "explainRight": "完全答對！跟 Q88 完全同一個套路：void 無法當值指派給 x，再加上 A() 裡面漏了分號。",
+    "explainWrong": "直接印字面字串 \"MCU\" 或把方法寫在 main 上方都完全合法。這題犯了兩個基本錯誤：漏分號 ＋ 把 void 回傳值指派給 int x。",
+    "fix": "public static void A() {\n  System.out.print(\"MCU\");\n}\n// 呼叫端直接寫 A();"
+  },
+  {
+    "id": "Q138",
+    "num": 138,
+    "cat": "static 與 private 權限",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class Tokyo {"
+          },
+          {
+            "num": 3,
+            "text": "private int x = 2;"
+          },
+          {
+            "num": 4,
+            "text": "void modifyMember(int x) {"
+          },
+          {
+            "num": 5,
+            "text": "this.x = x;"
+          },
+          {
+            "num": 6,
+            "text": "}"
+          },
+          {
+            "num": 7,
+            "text": "void show() {"
+          },
+          {
+            "num": 8,
+            "text": "System.out.print(x);"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          },
+          {
+            "num": 10,
+            "text": "}"
+          },
+          {
+            "num": 11,
+            "text": "public class jpyu {"
+          },
+          {
+            "num": 12,
+            "text": "public static void main(String argv[ ]) {"
+          },
+          {
+            "num": 13,
+            "text": "Tokyo ax = new Tokyo();"
+          },
+          {
+            "num": 14,
+            "text": "ax.x = 50;"
+          },
+          {
+            "num": 15,
+            "text": "ax.show();"
+          },
+          {
+            "num": 16,
+            "text": "}"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "試圖從 jpyu 直接存取 Tokyo 的 private int x",
+      "類別名稱 Tokyo 不可放在 jpyu 上方",
+      "物件名稱 ax 不符合命名規則",
+      "private 變數不能賦予初始值 10"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      14
+    ],
+    "hints": [
+      "第 3 行 Tokyo 類別中的變數 x 是什麼存取權限？",
+      "第 14 行是在 jpyu 類別的 main 裡寫 ax.x = 50;，跨類別能直接改寫 private 變數嗎？"
+    ],
+    "concept": "private int x 僅限 Tokyo 類別內部存取；外部類別 jpyu 不能直接寫 ax.x = 50，必須改透過 ax.modifyMember(50) 修改。",
+    "explainRight": "答對！跟 Q107、Q164 一模一樣的封裝權限考題：外部類別 jpyu 不能直接存取 Tokyo 的 private 欄位。",
+    "explainWrong": "類別擺放位置、物件命名 ax、private 給初值全部合法。唯一錯誤是跨類別直接讀寫 private 變數 x。",
+    "fix": "// 在 Tokyo 內新增 public void setX(int x) { this.x = x; }\n// 呼叫端改寫 ax.setX(50);"
+  },
+  {
+    "id": "Q141",
+    "num": 141,
+    "cat": "final 與唯讀屬性",
+    "origAns": "e. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "class  jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "public static void main(String[ ] args)"
+          },
+          {
+            "num": 7,
+            "text": "    {"
+          },
+          {
+            "num": 8,
+            "text": "int[ ] A = {4,  5,  3,  5,  10};"
+          },
+          {
+            "num": 9,
+            "text": "A.length ++;"
+          },
+          {
+            "num": 10,
+            "text": "        System.out.print(A.length);"
+          },
+          {
+            "num": 11,
+            "text": "    }"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 0",
+      "b. 5",
+      "c. 6",
+      "d. 4",
+      "e.      compiler error"
+    ],
+    "origCorrect": 4,
+    "diagOptions": [
+      "陣列建立後不能再存取 A.length",
+      "陣列的 .length 是 final 唯讀屬性，不可執行 A.length++",
+      "++ 不能寫在點運算子 . 之後",
+      "陣列名稱不能是大寫 A"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "在 Java 裡，陣列的 .length 屬性是可讀寫的，還是唯讀（final）的？",
+      "第 9 行寫 A.length ++; 等同於試圖修改陣列的長度，Java 陣列建立後可以改變長度嗎？"
+    ],
+    "concept": "Java 陣列建立後長度即固定，其 .length 是 public final int 唯讀欄位，對它使用 ++ 或重新賦值一定編譯失敗。",
+    "explainRight": "答得漂亮！Java 陣列一旦 new 出來，長度就固定不變，.length 本質是 final 欄位，任何 ++ 或賦值都會立刻編譯錯誤。",
+    "explainWrong": "存取 A.length 完全合法，問題是你想用 A.length++ 去「修改」它。Java 的陣列長度是唯讀常數，不能動態增減。",
+    "fix": "System.out.print(A.length + 1); // 讀取加 1 印出，不改動屬性"
+  },
+  {
+    "id": "Q143",
+    "num": 143,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class Test {"
+          },
+          {
+            "num": 3,
+            "text": "int x = 10, y = 20;"
+          },
+          {
+            "num": 4,
+            "text": "int mv(double r, double s) {"
+          },
+          {
+            "num": 5,
+            "text": "x = r;"
+          },
+          {
+            "num": 6,
+            "text": "y = s;"
+          },
+          {
+            "num": 7,
+            "text": "return x+y;"
+          },
+          {
+            "num": 8,
+            "text": "}"
+          },
+          {
+            "num": 9,
+            "text": "int mv(double w,  int q) {"
+          },
+          {
+            "num": 10,
+            "text": "x = w%2;"
+          },
+          {
+            "num": 11,
+            "text": "y = q%2;"
+          },
+          {
+            "num": 12,
+            "text": "return x+y;"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          },
+          {
+            "num": 14,
+            "text": "}"
+          },
+          {
+            "num": 15,
+            "text": "public class jpyu {"
+          },
+          {
+            "num": 16,
+            "text": "public static void main(String[ ] argv){"
+          },
+          {
+            "num": 17,
+            "text": "Test c = new Test();"
+          },
+          {
+            "num": 18,
+            "text": "System.out.print(c.mv(7.5,  6));"
+          },
+          {
+            "num": 19,
+            "text": "}"
+          },
+          {
+            "num": 20,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "方法參數不能同時傳三個 double",
+      "double 不可直接對 2 取餘數 %",
+      "將 double（r、w%2）直接指派給 int 變數 x, y 編譯錯誤",
+      "System.out.print(x + y) 不能印出相加結果"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      5,
+      6,
+      10
+    ],
+    "hints": [
+      "先確認第 3 行的成員變數 x 和 y 是什麼型別？",
+      "再看第 5、6 行（x = r; y = s;）與第 10 行（x = w % 2;）：右邊的運算結果分別是什麼型別？能直接指定給 int 嗎？"
+    ],
+    "concept": "double（包含 double % 2 的結果也是 double）不能隱含窄化指定給 int 變數 x、y；即使 main 沒呼叫第一個 mv，編譯器仍會檢查整個類別內所有方法。",
+    "explainRight": "正確！Java 確實允許浮點數做 % 餘數運算，但結果仍是 double，因此 x = r 和 y = w % 2 都屬於未強轉的窄化轉型，編譯錯誤。",
+    "explainWrong": "冷知識：Java 的 double 可以做 % 運算（w % 2 結果是 double）。真正的錯誤是把 double 值直接指派給 int 變數 x、y。",
+    "fix": "int x = (int) r;\nint y = (int) (w % 2);"
+  },
+  {
+    "id": "Q146",
+    "num": 146,
+    "cat": "作用域 Scope",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "  public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     int z=12;"
+          },
+          {
+            "num": 9,
+            "text": "     System.out.print(jpyu()+z);"
+          },
+          {
+            "num": 10,
+            "text": "     jpyu();"
+          },
+          {
+            "num": 11,
+            "text": "  }"
+          },
+          {
+            "num": 12,
+            "text": "  public static int jpyu()"
+          },
+          {
+            "num": 13,
+            "text": "  {"
+          },
+          {
+            "num": 14,
+            "text": "     for(int x=0;x<3;x++)"
+          },
+          {
+            "num": 15,
+            "text": "        z++;"
+          },
+          {
+            "num": 16,
+            "text": "        System.out.print( z );"
+          },
+          {
+            "num": 17,
+            "text": "return z;"
+          },
+          {
+            "num": 18,
+            "text": "  }"
+          },
+          {
+            "num": 19,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "jpyu() 裡面使用了 main 的局部變數 z，超出作用域找不到變數",
+      "jpyu() 必須寫在 main 上面才能被呼叫",
+      "main 內不能呼叫 static 方法",
+      "變數 z 不能宣告在 main 裡面"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      15,
+      16,
+      17
+    ],
+    "hints": [
+      "變數 z 是在哪一個方法裡宣告的？",
+      "第 12~18 行的 jpyu() 方法裡面有宣告 z 或接收參數 z 嗎？它看得到 main 裡的區域變數嗎？"
+    ],
+    "concept": "區域變數的作用域僅限宣告它的方法內部。z 是 main() 的區域變數，jpyu() 方法完全看不到 z，因此第 15~17 行使用 z 會報 cannot find symbol。",
+    "explainRight": "答對！每個方法的區域變數都是各自獨立的，jpyu() 看不到 main 的 z。想讓它用到 z，就得用參數傳進去，或將 z 提升成 static 成員變數。",
+    "explainWrong": "方法寫在上下都沒差，也能互相呼叫。錯在變數 z 只是 main 的區域變數，跑到 jpyu() 裡面根本看不見 z。",
+    "fix": "jpyu(z);\n// 方法改為 public static void jpyu(int z) { System.out.print(z); }"
+  },
+  {
+    "id": "Q147",
+    "num": 147,
+    "cat": "肉眼細節與語法陷阱",
+    "origAns": "d. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "class  mcu1102h"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "public static void main(String[ ] args)"
+          },
+          {
+            "num": 7,
+            "text": "{"
+          },
+          {
+            "num": 8,
+            "text": "int[ ][ ] trade;"
+          },
+          {
+            "num": 9,
+            "text": "trade = new int[3][4];"
+          },
+          {
+            "num": 10,
+            "text": "int[ ][ ] Arr = new int[3][4];"
+          },
+          {
+            "num": 11,
+            "text": "                Arr = {{2,3,6,5}, {6,7,9,4}, {6,7,9,3}}"
+          },
+          {
+            "num": 12,
+            "text": "        System.out.print(Arr[0]);"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          },
+          {
+            "num": 14,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 2",
+      "b. 6",
+      "c. runtime Error",
+      "d. compiler error",
+      "e.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "Java 不能先宣告二維陣列而不給大小",
+      "陣列字面值 {...} 不可於宣告後單獨指派（須加 new int[][]），且缺分號",
+      "System.out.print 不能印出 A[0][0]",
+      "二維陣列的元素不能是 1, 2, 3, 4"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      11
+    ],
+    "hints": [
+      "注意第 10、11 行是「分開兩行」宣告再賦值，還是同一行宣告並初始化？",
+      "Java 允許在宣告之後單獨寫 Arr = {{...}} 嗎？另外，第 11 行結尾是不是也漏了分號？"
+    ],
+    "concept": "陣列大括號簡寫 {{...}} 只能在宣告當下直接初始化；若後續重新賦值必須加上 new int[][]{{...}}，且本題第 11 行還漏了結尾分號 ;。",
+    "explainRight": "抓得非常準！簡寫的 {...} 只能在「宣告同一行」使用；如果拆成兩行，賦值時必須補上 new int[][]，再加上這題第 2 行少了分號！",
+    "explainWrong": "先宣告 int[][] A; 再指派是完全合法的。錯在拆成兩行後不能直接寫 {{1,2},{3,4}}，必須補上 new int[][] 以及結尾分號。",
+    "fix": "int[][] A;\nA = new int[][]{{1, 2}, {3, 4}};"
+  },
+  {
+    "id": "Q150",
+    "num": 150,
+    "cat": "final 與唯讀屬性",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following code?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "public class jpyu01"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "   {"
+          },
+          {
+            "num": 7,
+            "text": "final float weight=0.3125f;"
+          },
+          {
+            "num": 8,
+            "text": "        weight=0.028f;"
+          },
+          {
+            "num": 9,
+            "text": "System.out.println(weight);"
+          },
+          {
+            "num": 10,
+            "text": "   }"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "float 變數的數值不能有 .0",
+      "weight 被宣告為 final 常數，不可重新賦值",
+      "System.out.print 不能印 float",
+      "60.5f 必須改成 60.5d"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      8
+    ],
+    "hints": [
+      "第 7 行宣告 weight 時前面加了哪一個關鍵字，而且已經給了初值 0.3125f？",
+      "第 8 行再次對它賦值 weight = 0.028f; 會發生什麼事？"
+    ],
+    "concept": "final 變數一旦給定初始值就變成不可變常數，第 8 行試圖重新指派會直接造成編譯錯誤。",
+    "explainRight": "沒錯！看到 final 變數被賦值第二次，無需多想，直接選 compiler error。",
+    "explainWrong": "62.0f 是非常標準的 float 字面值，print 也能直接印 float。這題就是典型的 final 常數重新賦值錯誤。",
+    "fix": "float weight = 60.5f;\nweight = 62.0f;"
+  },
+  {
+    "id": "Q151",
+    "num": 151,
+    "cat": "static 與 private 權限",
+    "origAns": "b. Compiler error.",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class Test {"
+          },
+          {
+            "num": 3,
+            "text": "public void print() {"
+          },
+          {
+            "num": 4,
+            "text": "System.out.print(\"Hello world \");"
+          },
+          {
+            "num": 5,
+            "text": "}"
+          },
+          {
+            "num": 6,
+            "text": "}"
+          },
+          {
+            "num": 7,
+            "text": "public class jpyuMethod {"
+          },
+          {
+            "num": 8,
+            "text": "public static void main(String[ ] argv){"
+          },
+          {
+            "num": 9,
+            "text": "Test.print();"
+          },
+          {
+            "num": 10,
+            "text": "}"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a. Hello world",
+      "b. Compiler error.",
+      "c. Runtime error.",
+      "d. None of the Above"
+    ],
+    "origCorrect": 1,
+    "diagOptions": [
+      "print() 不是 static 方法，不可直接用類別名稱 Test.print() 呼叫",
+      "方法名稱不能叫做 print",
+      "main 內不能呼叫其他類別的 static 方法",
+      "Test 類別缺少 public 修飾詞"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "第 3 行的 public void print() 有加上 static 關鍵字嗎？",
+      "第 9 行直接用類別名稱 Test.print(); 呼叫，沒有先 new Test() 建立物件，這樣合法嗎？"
+    ],
+    "concept": "非 static（實體）方法必須透過物件實例呼叫（new Test().print()）；直接用「類別名稱.方法()」呼叫非靜態方法會編譯失敗。",
+    "explainRight": "答對！「類別名稱.方法()」只能用來呼叫 static 方法。非 static 方法一定要先 new Test() 建立物件再透過物件呼叫！",
+    "explainWrong": "自訂方法叫 print 沒問題，Test 也不用加 public。真正的錯誤在於 print() 是實例方法（沒加 static），不能直接用 Test.print() 呼叫。",
+    "fix": "new Test().print(); // 或在 print() 前面加上 static"
+  },
+  {
+    "id": "Q155",
+    "num": 155,
+    "cat": "方法 / return / 簽章",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "  public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "     int x=5;"
+          },
+          {
+            "num": 9,
+            "text": "     System.out.print(fmed());"
+          },
+          {
+            "num": 10,
+            "text": "  }"
+          },
+          {
+            "num": 11,
+            "text": "  public static int fmed()"
+          },
+          {
+            "num": 12,
+            "text": "  {"
+          },
+          {
+            "num": 13,
+            "text": " int x=0;"
+          },
+          {
+            "num": 14,
+            "text": "     while(x < 3){"
+          },
+          {
+            "num": 15,
+            "text": "        x++;"
+          },
+          {
+            "num": 16,
+            "text": "     }"
+          },
+          {
+            "num": 17,
+            "text": "     System.out.print(x);"
+          },
+          {
+            "num": 18,
+            "text": "  }"
+          },
+          {
+            "num": 19,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "main 與 fmed() 不能同時宣告名為 x 的變數",
+      "while 迴圈內不能使用 x++",
+      "public static int fmed() 宣告回傳 int 卻沒有 return 敘述",
+      "System.out.print() 裡面不能放方法呼叫"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      11,
+      18
+    ],
+    "hints": [
+      "看第 11 行：方法 fmed() 宣告的回傳型別是 void 還是 int？",
+      "從第 12 行掃到第 18 行，fmed() 裡面有寫任何 return 敘述嗎？"
+    ],
+    "concept": "只要方法宣告的回傳型別不是 void（此處為 int），方法所有執行路徑都必須有對應型別的 return 敘述，否則會報 missing return statement。",
+    "explainRight": "漂亮！這是原始 PDF 題庫直接考出來的經典題：方法頭寫了回傳 int，但結尾只印了 x 卻忘了寫 return x;。",
+    "explainWrong": "不同方法的區域變數可以同名（兩個 x 互不干擾），print() 也可以直接印方法回傳值。真正錯誤是 int fmed() 漏掉了 return 敘述！",
+    "fix": "  System.out.print(x);\n  return x; // 補上 int 回傳值\n}"
+  },
+  {
+    "id": "Q156",
+    "num": 156,
+    "cat": "作用域 Scope",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "public class jpyu {"
+          },
+          {
+            "num": 3,
+            "text": "public static void main(String[ ] argv){"
+          },
+          {
+            "num": 4,
+            "text": "for(int i = 117; i%17 != 0;i++) {"
+          },
+          {
+            "num": 5,
+            "text": "}"
+          },
+          {
+            "num": 6,
+            "text": "                int a = i+5;"
+          },
+          {
+            "num": 7,
+            "text": "System.out.print(a);"
+          },
+          {
+            "num": 8,
+            "text": "}"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "for 迴圈結束後才能宣告 int a",
+      "i 宣告於 for 迴圈內，離開後 int a = i + 5 找不到 i",
+      "i + 5 的運算結果是 double 不能存進 int",
+      "for 迴圈不能只有一行輸出"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      6
+    ],
+    "hints": [
+      "第 4 行的變數 i 是在哪個語句的括號內宣告的？",
+      "第 5 行已經關上 for 迴圈的大括號了，第 6 行寫 int a = i + 5; 還找得到 i 嗎？"
+    ],
+    "concept": "for(int i = 117; ...) 的變數 i 作用域只到第 5 行的 } 為止，離開迴圈後於第 6 行存取 i 會報 cannot find symbol。",
+    "explainRight": "沒錯！又一題 for 迴圈 Scope 陷阱（跟 Q14、Q25 完全相同）。",
+    "explainWrong": "i + 5 結果仍是 int，真正報錯的是變數 i 的作用域只限於 for 迴圈大括號之內，第 4 行已經存取不到它了。",
+    "fix": "int i;\nfor (i = 0; i < 5; i++) {\n  System.out.print(i);\n}\nint a = i + 5;"
+  },
+  {
+    "id": "Q157",
+    "num": 157,
+    "cat": "final 與唯讀屬性",
+    "origAns": "d. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following code?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "public class jpyu01"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "   {"
+          },
+          {
+            "num": 7,
+            "text": "final float rate;"
+          },
+          {
+            "num": 8,
+            "text": "        rate=0.0325f;"
+          },
+          {
+            "num": 9,
+            "text": "        rate=0.028f;"
+          },
+          {
+            "num": 10,
+            "text": "System.out.print(rate);"
+          },
+          {
+            "num": 11,
+            "text": "   }"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a. 0.028",
+      "b. 0.028f",
+      "c. 0.0325f",
+      "d. compiler error",
+      "e. none of above"
+    ],
+    "origCorrect": 3,
+    "diagOptions": [
+      "final 變數不能是 float 型別",
+      "rate 沒有用大寫命名",
+      "final float rate 不可重複賦值第二次",
+      "0.03f 與 0.06f 不能寫在連續兩行"
+    ],
+    "diagCorrect": 2,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "第 7 行宣告 final float rate;，第 8 行已經幫它完成唯一一次賦值了。",
+      "第 9 行又再指派一次 rate = 0.028f;，final 允許改值嗎？"
+    ],
+    "concept": "final 變數只能賦值一次（本題與 Q112 為相同題型），第 9 行第二次賦值必報編譯錯誤。",
+    "explainRight": "對！這題與 Q112 相同，考的就是 final 變數只能被賦值一次。",
+    "explainWrong": "final 可以修飾任何型別，大小寫也不影響編譯。錯誤在於第 3 行對 final 變數進行了第二次賦值。",
+    "fix": "final float rate = 0.03f;"
+  },
+  {
+    "id": "Q158",
+    "num": 158,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": " public static void main (String[ ] args) {"
+          },
+          {
+            "num": 7,
+            "text": "    byte p=15;"
+          },
+          {
+            "num": 8,
+            "text": "    final int k=127;"
+          },
+          {
+            "num": 9,
+            "text": "    p = k + 1;"
+          },
+          {
+            "num": 10,
+            "text": "System.out.print(p);"
+          },
+          {
+            "num": 11,
+            "text": " }"
+          },
+          {
+            "num": 12,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "final int 不可用來做加法",
+      "雖然 k 是 final，但 k + 1 = 128 超出 byte 最大值 127，編譯錯誤",
+      "byte 變數名稱不能叫做 p",
+      "127 必須寫成 (byte) 127 才能宣告給 int k"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      9
+    ],
+    "hints": [
+      "第 8 行的 k 有加 final，所以 k + 1 是編譯期常數運算式！那 k + 1 算出來的值是多少？",
+      "第 7 行變數 p 是 byte 型別，byte 最大能裝到多少？128 裝得進去嗎？"
+    ],
+    "concept": "雖然 k 是 final int，但編譯期常數運算式 k + 1 的值為 128，超過 byte 的最大值 127（範圍 -128~127），因此編譯器拒絕隱含窄化而報錯。",
+    "explainRight": "超棒！這題是 Q50 的進階反陷阱：編譯器算得出來 final 常數 k + 1 = 128，但發現 128 超過了 byte 的上限（127），所以直接判編譯錯誤！",
+    "explainWrong": "final int 常數可以參與編譯期計算，只是結果必須塞得進目標型別！byte 範圍是 -128..127，128 爆表 1 格所以編譯不過。",
+    "fix": "int p = k + 1; // 或強制轉型 byte p = (byte)(k + 1); (會溢位變 -128)"
+  },
+  {
+    "id": "Q164",
+    "num": 164,
+    "cat": "static 與 private 權限",
+    "origAns": "c. Compiler error.",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class Test {"
+          },
+          {
+            "num": 3,
+            "text": "private int i = 1;"
+          },
+          {
+            "num": 4,
+            "text": "void modifyMember(int i) {"
+          },
+          {
+            "num": 5,
+            "text": "this.i = i;"
+          },
+          {
+            "num": 6,
+            "text": "}"
+          },
+          {
+            "num": 7,
+            "text": "void show() {"
+          },
+          {
+            "num": 8,
+            "text": "System.out.print(i);"
+          },
+          {
+            "num": 9,
+            "text": "}"
+          },
+          {
+            "num": 10,
+            "text": "}"
+          },
+          {
+            "num": 11,
+            "text": "public class f00 {"
+          },
+          {
+            "num": 12,
+            "text": "public static void main(String argv[ ]) {"
+          },
+          {
+            "num": 13,
+            "text": "Test a = new Test();"
+          },
+          {
+            "num": 14,
+            "text": "a.i = 40;"
+          },
+          {
+            "num": 15,
+            "text": "a.show();"
+          },
+          {
+            "num": 16,
+            "text": "}"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a. 1",
+      "b. 40",
+      "c. Compiler error.",
+      "d. Runtime error.",
+      "e. None of the Above"
+    ],
+    "origCorrect": 2,
+    "diagOptions": [
+      "類別名稱 f00 不能包含數字",
+      "不可從外部類別 f00 直接存取 Test 的 private int i",
+      "main 內不能宣告名為 a 的物件",
+      "40 不能指派給已初始化的變數"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      14
+    ],
+    "hints": [
+      "第 3 行 Test 類別的變數 i 是什麼存取修飾詞？",
+      "第 14 行在 f00 類別的 main 裡直接寫 a.i = 40;，外部類別碰得到 private 欄位嗎？"
+    ],
+    "concept": "private int i 僅限 Test 類別內部存取；外部類別 f00 不可直接存取 a.i，需改呼叫 a.modifyMember(40)。",
+    "explainRight": "完全正確！識別字可以含數字（只要不是數字開頭），這題跟 Q107、Q138 一樣，都是跨類別存取 private 變數。",
+    "explainWrong": "類別名 f00 完全合法（數字不在開頭）。錯誤原因是 i 為 Test 的 private 屬性，外部類別 f00 沒有存取權。",
+    "fix": "// 將 i 改為預設或 public，或透過 public setter 修改"
+  },
+  {
+    "id": "Q169",
+    "num": 169,
+    "cat": "布林與型別混用",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class jpyu"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "{"
+          },
+          {
+            "num": 8,
+            "text": "int k = 7;"
+          },
+          {
+            "num": 9,
+            "text": "boolean bv;"
+          },
+          {
+            "num": 10,
+            "text": "bv = 5+3<=8-1&&k ;"
+          },
+          {
+            "num": 11,
+            "text": "System.out.print(bv);"
+          },
+          {
+            "num": 12,
+            "text": "System.out.print(k);"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          },
+          {
+            "num": 14,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "if 裡面不能使用 && 運算子",
+      "&& 的右側 k 為 int 型別，不是 boolean",
+      "true 與變數不能放在同一個條件",
+      "k 必須大於 10 才能執行"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      10
+    ],
+    "hints": [
+      "拆解第 10 行的邏輯運算：&& 的左邊是 5+3 <= 8-1（boolean），那 && 的右邊 k 是什麼型別？",
+      "Java 的 && 運算子兩邊可以放 int（例如 7）當作 true 嗎？"
+    ],
+    "concept": "邏輯運算子 && 的左右兩側操作數都必須是 boolean 型別。k 是 int（7），Java 不會把非 0 整數當作 true，故編譯失敗。",
+    "explainRight": "答對！Java 的邏輯運算子（&&、||、!）兩側都必須是 boolean，不能拿整數變數 k 來當真假。",
+    "explainWrong": "true 可以跟任何 boolean 條件一起用 &&。錯在右邊的 k 是 int，不是 boolean。",
+    "fix": "if (true && k != 0) {\n  System.out.print(\"Yes\");\n}"
+  },
+  {
+    "id": "Q175",
+    "num": 175,
+    "cat": "型別與窄化轉型",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the output of the following code?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 3,
+            "text": "public class jpyu01"
+          },
+          {
+            "num": 4,
+            "text": "{"
+          },
+          {
+            "num": 5,
+            "text": "   public static void main(String args[ ])"
+          },
+          {
+            "num": 6,
+            "text": "   {"
+          },
+          {
+            "num": 7,
+            "text": "      float price;"
+          },
+          {
+            "num": 8,
+            "text": "      price = 45.6;"
+          },
+          {
+            "num": 9,
+            "text": "      System.out.print(\"price\");"
+          },
+          {
+            "num": 10,
+            "text": "   }"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "浮點數小數位不能是 .6",
+      "45.6 預設為 double 型別，指派給 float 必須加上後綴 f",
+      "變數名稱不能叫 price",
+      "float 變數必須宣告成 final"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      8
+    ],
+    "hints": [
+      "第 7 行 price 的型別是什麼？",
+      "第 8 行寫的 45.6 沒有加後綴字母，Java 預設會把小數字面值當成 float 還是 double？"
+    ],
+    "concept": "Java 的浮點數常數（如 45.6）預設型別為 double，不能隱含窄化指定給 float 變數，必須加上 f/F 後綴寫成 45.6f。",
+    "explainRight": "經典秒殺題！Java 的小數字面值一律預設是 double，放進 float 記得加上 f 或 F（如 Q92、Q123、Q131、Q175 都考這個）。",
+    "explainWrong": "Java 預設所有帶小數點的數字字面值都是 double（8 bytes），直接塞進 float（4 bytes）屬於窄化轉型，漏寫 f 一定編譯錯誤。",
+    "fix": "float price = 45.6f; // 或 double price = 45.6;"
+  },
+  {
+    "id": "Q186",
+    "num": 186,
+    "cat": "方法 / return / 簽章",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 2,
+            "text": "class john {"
+          },
+          {
+            "num": 3,
+            "text": "int x = 10, y = 20;"
+          },
+          {
+            "num": 4,
+            "text": "void med(int r, int s) {"
+          },
+          {
+            "num": 5,
+            "text": "x = r;"
+          },
+          {
+            "num": 6,
+            "text": "y = s;"
+          },
+          {
+            "num": 7,
+            "text": "}"
+          },
+          {
+            "num": 8,
+            "text": "int med(int w,  int q) {"
+          },
+          {
+            "num": 9,
+            "text": "x = w%2;"
+          },
+          {
+            "num": 10,
+            "text": "y = q%2;"
+          },
+          {
+            "num": 11,
+            "text": "}"
+          },
+          {
+            "num": 12,
+            "text": "john() {"
+          },
+          {
+            "num": 13,
+            "text": "}"
+          },
+          {
+            "num": 14,
+            "text": "}"
+          },
+          {
+            "num": 15,
+            "text": "public class john {"
+          },
+          {
+            "num": 16,
+            "text": "public static void main(String[ ] argv){"
+          },
+          {
+            "num": 17,
+            "text": "john sc = new john();"
+          },
+          {
+            "num": 18,
+            "text": "System.out.print(sc.x + sc.y);"
+          },
+          {
+            "num": 19,
+            "text": "}"
+          },
+          {
+            "num": 20,
+            "text": "}"
+          }
+        ]
+      },
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the above program ?"
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "類別名稱 john 必須大寫開頭",
+      "重複定義同名類別 john、med(int,int) 簽章衝突，且 int med 缺 return",
+      "static 方法不能印出 a + b",
+      "return 0 不能用在 double 方法"
+    ],
+    "diagCorrect": 1,
+    "errLines": [
+      8,
+      15
+    ],
+    "hints": [
+      "先掃一下整個程式的類別名稱：第 2 行和第 15 行是不是定義了兩個同名的 class john？",
+      "再看第 4 行與第 8 行的 med 方法：兩個都收 (int, int)（簽章重複），而且第 8 行宣告回傳 int 卻有寫 return 嗎？"
+    ],
+    "concept": "本題同時踩了三個編譯錯誤：① 同檔案重複定義兩個 class john；② void med(int,int) 與 int med(int,int) 參數簽章完全相同無法重載；③ int med 缺少 return 敘述。",
+    "explainRight": "答對！這一題集結了三大編譯錯誤：重複定義同名類別、方法簽章衝突（只改回傳型別），以及 int 方法漏寫 return。",
+    "explainWrong": "小寫類別名 john 雖不符慣例但不會編譯錯誤，return 0 也能自動轉成 0.0。真正致命的是重複類別名、方法簽章衝突與缺 return。",
+    "fix": "class john {\n  public static int med(int a, int b) {\n    System.out.print(a + b);\n    return a + b;\n  }\n}"
+  },
+  {
+    "id": "Q189",
+    "num": 189,
+    "cat": "肉眼細節與語法陷阱",
+    "origAns": "a. compiler error",
+    "segments": [
+      {
+        "type": "prompt",
+        "text": "What is the result of attempting to compile and run the following program ?"
+      },
+      {
+        "type": "code",
+        "lines": [
+          {
+            "num": 4,
+            "text": "public class IM"
+          },
+          {
+            "num": 5,
+            "text": "{"
+          },
+          {
+            "num": 6,
+            "text": "  public static void main(String args[ ])"
+          },
+          {
+            "num": 7,
+            "text": "  {"
+          },
+          {
+            "num": 8,
+            "text": "      star(3);"
+          },
+          {
+            "num": 9,
+            "text": "      star(2);"
+          },
+          {
+            "num": 10,
+            "text": "  }"
+          },
+          {
+            "num": 11,
+            "text": "  public static void star(int n)"
+          },
+          {
+            "num": 12,
+            "text": "  {"
+          },
+          {
+            "num": 13,
+            "text": "     for(int i=0;i<n;i++)"
+          },
+          {
+            "num": 14,
+            "text": "        System.out.print(i);"
+          },
+          {
+            "num": 15,
+            "text": "  }"
+          },
+          {
+            "num": 16,
+            "text": "}"
+          },
+          {
+            "num": 17,
+            "text": "}"
+          }
+        ]
+      }
+    ],
+    "origOptions": [
+      "a.compiler error",
+      "b.Runtime error",
+      "c.若非以上選項，請寫出您的答案：__________"
+    ],
+    "origCorrect": 0,
+    "diagOptions": [
+      "第 7 行多了一個右大括號 }，造成括號不配對編譯錯誤",
+      "main 內不能印出區域變數 x",
+      "x 的數值不能剛好等於 10",
+      "public class 必須有建構子"
+    ],
+    "diagCorrect": 0,
+    "errLines": [
+      17
+    ],
+    "hints": [
+      "從頭到尾數一下程式裡所有的左大括號 { 和右大括號 }，左右數量有配對嗎？",
+      "看最下面第 15、16、17 行：第 15 行關掉 star()，第 16 行關掉 class IM，那第 17 行的 } 是誰的？"
+    ],
+    "concept": "程式結尾第 17 行多出一個未配對的右大括號 }，導致語法解析錯誤（class, interface, or enum expected）。",
+    "explainRight": "完美收官！最後一題 Q189 考的就是肉眼抓大括號（多一個 }）。上機考寫到括號亂掉時記得按 Eclipse 的 Ctrl + Shift + F 自動排版！",
+    "explainWrong": "這題程式邏輯完全沒問題，陷阱純粹藏在最底下的大括號：多了一個 }！考前遇到「看似完全正常」的題目，記得順手數一遍 { 和 } 的數量。",
+    "fix": "public class jpyu {\n  public static void main(String[] args) {\n    int x = 10;\n    System.out.print(x);\n  }\n} // 拿掉多餘的 }"
+  }
+];
+
+      const byId = new Map(QUESTIONS.map(q => [q.id, q]));
+
+      let state = {
+        mode: 'original', // 'original' | 'diagnose'
+        category: '全部',
+        wrongOnly: false,
+        shuffled: false,
+        order: QUESTIONS.map(q => q.id),
+        currentIndex: 0,
+        answersByMode: {
+          original: {},
+          diagnose: {}
+        },
+        streakByMode: {
+          original: 0,
+          diagnose: 0
+        },
+        navOpen: false,
+        view: 'quiz',
+        hintOpen: false,
+        conceptOpen: false,
+        moreDetailOpen: false
+      };
+
+      function getModeAnswers() {
+        return state.answersByMode[state.mode];
+      }
+
+      function getCorrectIndex(q) {
+        return state.mode === 'original' ? q.origCorrect : q.diagCorrect;
+      }
+
+      function getOptions(q) {
+        return state.mode === 'original' ? q.origOptions : q.diagOptions;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && typeof saved === 'object') {
+            if (saved.mode === 'original' || saved.mode === 'diagnose') {
+              state.mode = saved.mode;
+            }
+            if (saved.answersByMode && typeof saved.answersByMode === 'object') {
+              state.answersByMode.original = saved.answersByMode.original || {};
+              state.answersByMode.diagnose = saved.answersByMode.diagnose || {};
+            }
+            if (saved.streakByMode && typeof saved.streakByMode === 'object') {
+              state.streakByMode.original = Number(saved.streakByMode.original) || 0;
+              state.streakByMode.diagnose = Number(saved.streakByMode.diagnose) || 0;
+            }
+          }
+        } catch (e) {
+          // Ignore storage errors in sandboxed frames
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            mode: state.mode,
+            answersByMode: state.answersByMode,
+            streakByMode: state.streakByMode
+          }));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function highlightJavaLine(line) {
+        let comment = '';
+        let codePart = line;
+        // Split inline // comment while respecting string literals
+        let inStr = false;
+        let inChar = false;
+        for (let i = 0; i < line.length - 1; i++) {
+          const c = line[i];
+          if (c === '"' && !inChar && line[i - 1] !== '\\') inStr = !inStr;
+          else if (c === "'" && !inStr && line[i - 1] !== '\\') inChar = !inChar;
+          else if (!inStr && !inChar && c === '/' && line[i + 1] === '/') {
+            codePart = line.slice(0, i);
+            comment = line.slice(i);
+            break;
+          }
+        }
+
+        const tokens = [];
+        let s = escapeHtml(codePart);
+
+        // Protect string & char literals
+        s = s.replace(/(&quot;|")([^"\\]|\\.)*(&quot;|")|'([^'\\]|\\.)*'/g, (m) => {
+          const idx = tokens.length;
+          tokens.push(`<span class="tok-str">${m}</span>`);
+          return `\u0000${idx}\u0000`;
+        });
+
+        // Keywords
+        s = s.replace(/\b(public|private|protected|class|static|final|void|return|if|else|for|while|switch|case|default|break|new|this|true|false|null)\b/g, '<span class="tok-kw">$1</span>');
+        // Types
+        s = s.replace(/\b(int|byte|short|long|float|double|char|boolean|String|System)\b/g, '<span class="tok-type">$1</span>');
+        // Numbers
+        s = s.replace(/\b(\d+(\.\d+)?[fFdDlL]?)\b/g, '<span class="tok-num">$1</span>');
+
+        // Restore string literals
+        s = s.replace(/\u0000(\d+)\u0000/g, (_, idx) => tokens[Number(idx)]);
+
+        if (comment) {
+          s += `<span class="tok-cmt">${escapeHtml(comment)}</span>`;
+        }
+        return s;
+      }
+
+      function getFilteredQuestions() {
+        const ans = getModeAnswers();
+        const ordered = state.order.map(id => byId.get(id)).filter(Boolean);
+        return ordered.filter(q => {
+          if (state.wrongOnly) {
+            return ans[q.id] !== undefined && ans[q.id] !== getCorrectIndex(q);
+          }
+          if (state.category !== '全部' && q.cat !== state.category) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function updateModeUI() {
+        const btnOrig = document.getElementById('btn-mode-original');
+        const btnDiag = document.getElementById('btn-mode-diagnose');
+        const desc = document.getElementById('mode-desc');
+
+        if (state.mode === 'original') {
+          btnOrig.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap bg-indigo-600 text-white shadow-sm';
+          btnDiag.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap bg-slate-50 text-slate-600 hover:bg-slate-100';
+          desc.textContent = '教授原題與原始選項（a.–e.），作答前可先開「提示與反問」測試自己是否真的看懂錯因。';
+        } else {
+          btnDiag.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap bg-indigo-600 text-white shadow-sm';
+          btnOrig.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 whitespace-nowrap bg-slate-50 text-slate-600 hover:bg-slate-100';
+          desc.textContent = '保留教授原題與原始程式碼，改考「編譯失敗的真正原因」4 選 1，避免反射性盲點 compiler error。';
+        }
+      }
+
+      function updateStats() {
+        const ans = getModeAnswers();
+        const total = QUESTIONS.length;
+        let answered = 0;
+        let correct = 0;
+        let wrong = 0;
+        for (const q of QUESTIONS) {
+          if (ans[q.id] !== undefined) {
+            answered++;
+            if (ans[q.id] === getCorrectIndex(q)) correct++;
+            else wrong++;
+          }
+        }
+        document.getElementById('stat-total').textContent = String(total);
+        document.getElementById('stat-answered').textContent = String(answered);
+        document.getElementById('stat-correct').textContent = String(correct);
+        document.getElementById('stat-wrong').textContent = String(wrong);
+        document.getElementById('stat-accuracy').textContent = answered === 0 ? '--' : `${Math.round((correct / answered) * 100)}%`;
+        document.getElementById('stat-streak').textContent = String(state.streakByMode[state.mode] || 0);
+        document.getElementById('wrong-count-pill').textContent = String(wrong);
+
+        const wrongBtn = document.getElementById('btn-wrong-only');
+        if (state.wrongOnly) {
+          wrongBtn.className = 'px-2.5 py-1 rounded-md border border-rose-600 bg-rose-600 text-white transition font-semibold';
+        } else {
+          wrongBtn.className = 'px-2.5 py-1 rounded-md border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition font-semibold';
+        }
+
+        const pct = total === 0 ? 0 : Math.round((answered / total) * 100);
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+      }
+
+      function renderCategories() {
+        const bar = document.getElementById('category-bar');
+        bar.innerHTML = '';
+        for (const cat of CATEGORIES) {
+          const count = cat === '全部' ? QUESTIONS.length : QUESTIONS.filter(q => q.cat === cat).length;
+          const active = !state.wrongOnly && state.category === cat;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition'
+            : 'px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener('click', () => {
+            state.wrongOnly = false;
+            state.category = cat;
+            state.currentIndex = 0;
+            state.view = 'quiz';
+            resetQuestionDrawers();
+            renderAll();
+          });
+          bar.appendChild(btn);
+        }
+      }
+
+      function renderNavGrid(filtered) {
+        const panel = document.getElementById('nav-panel');
+        if (!state.navOpen) {
+          panel.classList.add('hidden');
+          return;
+        }
+        panel.classList.remove('hidden');
+        const ans = getModeAnswers();
+        const grid = document.getElementById('nav-grid');
+        grid.innerHTML = '';
+        filtered.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const userAns = ans[q.id];
+          let cls = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-transparent';
+          if (userAns !== undefined) {
+            cls = userAns === getCorrectIndex(q)
+              ? 'bg-emerald-500 text-white hover:bg-emerald-600 border-transparent'
+              : 'bg-rose-500 text-white hover:bg-rose-600 border-transparent';
+          }
+          const isCurrent = state.view === 'quiz' && idx === state.currentIndex;
+          const ring = isCurrent ? ' ring-2 ring-indigo-600 ring-offset-1' : '';
+          btn.className = `px-1.5 py-1.5 rounded-md text-xs font-bold code-font border transition ${cls}${ring}`;
+          btn.textContent = q.id;
+          btn.addEventListener('click', () => {
+            state.currentIndex = idx;
+            state.view = 'quiz';
+            resetQuestionDrawers();
+            renderAll();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderSummary() {
+        const ans = getModeAnswers();
+        const modeName = state.mode === 'original' ? '老師原題作答' : '抓錯診斷模式';
+        document.getElementById('summary-subtitle').textContent = `目前模式：${modeName} — 依照 8 大編譯錯誤考點分類，快速找出最常中招的陷阱。`;
+
+        const listEl = document.getElementById('summary-cat-list');
+        listEl.innerHTML = '';
+        const wrongTotal = QUESTIONS.filter(q => ans[q.id] !== undefined && ans[q.id] !== getCorrectIndex(q)).length;
+        const practiceWrongBtn = document.getElementById('btn-practice-wrong');
+        practiceWrongBtn.disabled = wrongTotal === 0;
+        practiceWrongBtn.classList.toggle('opacity-40', wrongTotal === 0);
+        practiceWrongBtn.classList.toggle('cursor-not-allowed', wrongTotal === 0);
+
+        for (const cat of CATEGORIES.slice(1)) {
+          const list = QUESTIONS.filter(q => q.cat === cat);
+          const answered = list.filter(q => ans[q.id] !== undefined).length;
+          const correct = list.filter(q => ans[q.id] === getCorrectIndex(q)).length;
+          const wrong = answered - correct;
+          const pct = answered === 0 ? 0 : Math.round((correct / answered) * 100);
+
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3 bg-slate-50/50';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-800">${escapeHtml(cat)}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">共 ${list.length} 題 · 已答 ${answered} · 對 ${correct} / 錯 ${wrong}</p>
+              </div>
+              <span class="text-sm font-extrabold ${answered === 0 ? 'text-slate-400' : pct >= 80 ? 'text-emerald-600' : pct >= 50 ? 'text-amber-600' : 'text-rose-600'}">
+                ${answered === 0 ? '--' : pct + '%'}
+              </span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full bg-indigo-600 transition-all" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" class="cat-jump-btn text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                專攻這類考點 →
+              </button>
+            </div>
+          `;
+          card.querySelector('.cat-jump-btn').addEventListener('click', () => {
+            state.wrongOnly = false;
+            state.category = cat;
+            state.currentIndex = 0;
+            state.view = 'quiz';
+            resetQuestionDrawers();
+            renderAll();
+          });
+          listEl.appendChild(card);
+        }
+      }
+
+      function resetQuestionDrawers() {
+        state.hintOpen = false;
+        state.conceptOpen = false;
+        state.moreDetailOpen = false;
+      }
+
+      function renderOriginalBody(q, revealErrors) {
+        const container = document.getElementById('q-original-body');
+        container.innerHTML = '';
+
+        q.segments.forEach((seg, sIdx) => {
+          if (seg.type === 'prompt') {
+            const p = document.createElement('p');
+            p.className = 'text-base sm:text-[17px] font-semibold text-slate-900 leading-snug';
+            p.textContent = seg.text;
+            container.appendChild(p);
+          } else if (seg.type === 'code') {
+            const wrap = document.createElement('div');
+            wrap.className = 'rounded-xl bg-[#0f172a] border border-slate-800 overflow-hidden shadow-inner';
+
+            // Show code header on the first code block
+            if (sIdx === 0 || (sIdx === 1 && q.segments[0].type === 'prompt')) {
+              const header = document.createElement('div');
+              header.className = 'flex items-center justify-between px-4 py-2 bg-slate-900/90 border-b border-slate-800 text-xs text-slate-400';
+              const errBadge = revealErrors
+                ? `<span class="text-rose-400 font-semibold">紅框處為原題編譯錯誤行（Line ${q.errLines.join(', ')}）</span>`
+                : `<span>作答後標註出錯行號</span>`;
+              header.innerHTML = `
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                  <span class="ml-1 code-font text-slate-300 font-medium">${escapeHtml(q.id)}.java（原始行號）</span>
+                </div>
+                ${errBadge}
+              `;
+              wrap.appendChild(header);
+            }
+
+            const pre = document.createElement('pre');
+            pre.className = 'code-font text-xs sm:text-[13px] leading-6 text-slate-100 p-4 overflow-x-auto scrollbar-thin';
+            const codeEl = document.createElement('code');
+
+            codeEl.innerHTML = seg.lines.map(ln => {
+              const isErr = revealErrors && ln.num !== null && q.errLines.includes(ln.num);
+              const lineNumStr = ln.num !== null ? String(ln.num).padStart(2, ' ') : '  ';
+              const numCls = isErr ? 'text-rose-400 font-bold' : 'text-slate-500';
+              const cls = isErr ? 'line-highlight' : 'line-normal';
+              return `<span class="${cls}"><span class="select-none inline-block w-7 mr-3 text-right ${numCls}">${lineNumStr}</span>${highlightJavaLine(ln.text)}</span>`;
+            }).join('');
+
+            pre.appendChild(codeEl);
+            wrap.appendChild(pre);
+            container.appendChild(wrap);
+          }
+        });
+      }
+
+      function renderHints(q) {
+        const panel = document.getElementById('hint-panel');
+        const toggleLabel = document.getElementById('hint-toggle-label');
+        const qList = document.getElementById('hint-questions-list');
+        const conceptPanel = document.getElementById('concept-panel');
+        const conceptBtn = document.getElementById('btn-concept-toggle');
+
+        if (!state.hintOpen) {
+          panel.classList.add('hidden');
+          toggleLabel.textContent = '提示與反問（引導自己抓錯）';
+          return;
+        }
+        panel.classList.remove('hidden');
+        toggleLabel.textContent = '收合提示與反問';
+
+        qList.innerHTML = '';
+        q.hints.forEach(h => {
+          const li = document.createElement('li');
+          li.textContent = h;
+          qList.appendChild(li);
+        });
+
+        if (state.conceptOpen) {
+          conceptPanel.classList.remove('hidden');
+          conceptPanel.textContent = q.concept;
+          conceptBtn.textContent = '收合核心觀念解說';
+        } else {
+          conceptPanel.classList.add('hidden');
+          conceptBtn.textContent = '展開核心觀念解說（不暴雷選項）';
+        }
+      }
+
+      function renderQuiz(filtered) {
+        const quizView = document.getElementById('quiz-view');
+        const summaryView = document.getElementById('summary-view');
+        if (state.view === 'summary') {
+          quizView.classList.add('hidden');
+          summaryView.classList.remove('hidden');
+          renderSummary();
+          return;
+        }
+        summaryView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+
+        const emptyState = document.getElementById('empty-state');
+        const qContainer = document.getElementById('question-container');
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          qContainer.classList.add('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+        qContainer.classList.remove('hidden');
+
+        if (state.currentIndex >= filtered.length) state.currentIndex = filtered.length - 1;
+        if (state.currentIndex < 0) state.currentIndex = 0;
+
+        const q = filtered[state.currentIndex];
+        const ans = getModeAnswers();
+        const userAns = ans[q.id];
+        const isAnswered = userAns !== undefined;
+        const correctIdx = getCorrectIndex(q);
+        const isCorrect = isAnswered && userAns === correctIdx;
+        const options = getOptions(q);
+
+        document.getElementById('q-badge-id').textContent = `Question ${q.num}`;
+        document.getElementById('q-badge-cat').textContent = q.cat;
+        document.getElementById('q-badge-mode').textContent = state.mode === 'original' ? '原題 PDF 逐字收錄' : '原題程式碼 · 抓錯診斷';
+        document.getElementById('q-pos').textContent = String(state.currentIndex + 1);
+        document.getElementById('q-filtered-total').textContent = String(filtered.length);
+
+        const diagBadge = document.getElementById('q-mode-prompt-badge');
+        const optHeading = document.getElementById('options-heading');
+        if (state.mode === 'diagnose') {
+          diagBadge.classList.remove('hidden');
+          optHeading.textContent = '診斷選項（選出真正導致編譯失敗的原因）';
+        } else {
+          diagBadge.classList.add('hidden');
+          optHeading.textContent = '答案選項（教授原題選項）';
+        }
+
+        // Render original English prompt + code with exact PDF line numbers
+        renderOriginalBody(q, isAnswered);
+
+        // Render Socratic hint drawer
+        renderHints(q);
+
+        // Render options
+        const optList = document.getElementById('options-list');
+        optList.innerHTML = '';
+        const labels = ['A', 'B', 'C', 'D', 'E'];
+        options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = isAnswered;
+
+          let stateCls = 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800 cursor-pointer';
+          let badgeCls = 'bg-slate-100 text-slate-600';
+
+          if (isAnswered) {
+            if (idx === correctIdx) {
+              stateCls = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 cursor-default';
+              badgeCls = 'bg-emerald-600 text-white';
+            } else if (idx === userAns) {
+              stateCls = 'border-rose-500 bg-rose-50/80 text-rose-950 cursor-default';
+              badgeCls = 'bg-rose-600 text-white';
+            } else {
+              stateCls = 'border-slate-200 bg-slate-50/60 text-slate-400 cursor-default';
+              badgeCls = 'bg-slate-200/70 text-slate-400';
+            }
+          }
+
+          // Clean display: in original mode strip leading "a." so badge shows A cleanly, while preserving exact wording
+          let displayText = optText;
+          if (state.mode === 'original') {
+            displayText = optText.replace(/^[a-e]\.\s*/i, '');
+          }
+
+          btn.className = `option-btn w-full text-left px-4 py-3 rounded-xl border-2 transition flex items-start gap-3 ${stateCls}`;
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-md text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${labels[idx] || (idx + 1)}</span>
+            <span class="text-sm leading-relaxed font-medium break-words">${escapeHtml(displayText)}</span>
+          `;
+
+          if (!isAnswered) {
+            btn.addEventListener('click', () => handleAnswer(q, idx));
+          }
+          optList.appendChild(btn);
+        });
+
+        // Feedback box
+        const fb = document.getElementById('feedback-box');
+        if (!isAnswered) {
+          fb.classList.add('hidden');
+        } else {
+          fb.classList.remove('hidden');
+          const icon = document.getElementById('feedback-icon');
+          const title = document.getElementById('feedback-title');
+          const body = document.getElementById('feedback-body');
+          const moreWrap = document.getElementById('feedback-more-wrap');
+          const moreBtn = document.getElementById('btn-feedback-more');
+          const moreBody = document.getElementById('feedback-more-body');
+          const conceptEl = document.getElementById('feedback-concept');
+          const fixWrap = document.getElementById('feedback-fix-wrap');
+          const fix = document.getElementById('feedback-fix');
+          const extra = document.getElementById('feedback-extra');
+
+          conceptEl.textContent = q.concept;
+
+          if (isCorrect) {
+            fb.className = 'mt-5 rounded-xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/70 fade-in';
+            icon.className = 'w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 bg-emerald-600 text-white';
+            icon.textContent = '✓';
+            title.className = 'text-sm sm:text-base font-bold text-emerald-900';
+            title.textContent = '答對了！重點快速補強：';
+            body.textContent = q.explainRight;
+            moreWrap.classList.remove('hidden');
+            moreBody.textContent = q.explainWrong;
+            if (state.moreDetailOpen) {
+              moreBody.classList.remove('hidden');
+              moreBtn.textContent = '收合完整詳解';
+            } else {
+              moreBody.classList.add('hidden');
+              moreBtn.textContent = '展開完整詳解與觀念剖析';
+            }
+          } else {
+            fb.className = 'mt-5 rounded-xl p-4 sm:p-5 border border-rose-200 bg-rose-50/80 fade-in';
+            icon.className = 'w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shrink-0 mt-0.5 bg-rose-600 text-white';
+            icon.textContent = '✕';
+            title.className = 'text-sm sm:text-base font-bold text-rose-900';
+            title.textContent = `答錯了 — 正解是選項 ${labels[correctIdx]}（來看完整詳解）：`;
+            body.textContent = q.explainWrong;
+            moreWrap.classList.add('hidden');
+          }
+
+          if (q.fix) {
+            fixWrap.classList.remove('hidden');
+            fix.textContent = q.fix;
+          } else {
+            fixWrap.classList.add('hidden');
+          }
+
+          extra.innerHTML = `
+            <span>考點分類：<strong>${escapeHtml(q.cat)}</strong></span>
+            <span>官方正解：<strong>${escapeHtml(q.origAns)}</strong></span>
+            <button type="button" id="btn-retry-single" class="ml-auto text-indigo-600 hover:text-indigo-800 font-semibold underline underline-offset-2">
+              重作這一題
+            </button>
+          `;
+          document.getElementById('btn-retry-single').addEventListener('click', () => {
+            delete state.answersByMode[state.mode][q.id];
+            state.moreDetailOpen = false;
+            saveState();
+            renderAll();
+          });
+        }
+
+        document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+        const nextBtn = document.getElementById('btn-next');
+        nextBtn.textContent = state.currentIndex === filtered.length - 1 ? '完成並看統計' : '下一題 →';
+        nextBtn.disabled = false;
+      }
+
+      function handleAnswer(q, idx) {
+        state.answersByMode[state.mode][q.id] = idx;
+        if (idx === getCorrectIndex(q)) {
+          state.streakByMode[state.mode] = (state.streakByMode[state.mode] || 0) + 1;
+        } else {
+          state.streakByMode[state.mode] = 0;
+        }
+        state.moreDetailOpen = false;
+        saveState();
+        renderAll();
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function renderAll() {
+        updateModeUI();
+        updateStats();
+        renderCategories();
+        const filtered = getFilteredQuestions();
+        renderNavGrid(filtered);
+        renderQuiz(filtered);
+        document.getElementById('shuffle-label').textContent = state.shuffled ? '隨機順序：開' : '隨機順序：關';
+        document.getElementById('btn-summary').textContent = state.view === 'summary' ? '回到答題' : '查看統計';
+      }
+
+      // Wire mode buttons
+      document.getElementById('btn-mode-original').addEventListener('click', () => {
+        if (state.mode !== 'original') {
+          state.mode = 'original';
+          state.wrongOnly = false;
+          resetQuestionDrawers();
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('btn-mode-diagnose').addEventListener('click', () => {
+        if (state.mode !== 'diagnose') {
+          state.mode = 'diagnose';
+          state.wrongOnly = false;
+          resetQuestionDrawers();
+          saveState();
+          renderAll();
+        }
+      });
+
+      // Hint & concept toggles
+      document.getElementById('btn-hint-toggle').addEventListener('click', () => {
+        state.hintOpen = !state.hintOpen;
+        if (!state.hintOpen) state.conceptOpen = false;
+        const filtered = getFilteredQuestions();
+        if (filtered.length > 0) renderHints(filtered[state.currentIndex]);
+      });
+
+      document.getElementById('btn-concept-toggle').addEventListener('click', () => {
+        state.conceptOpen = !state.conceptOpen;
+        const filtered = getFilteredQuestions();
+        if (filtered.length > 0) renderHints(filtered[state.currentIndex]);
+      });
+
+      document.getElementById('btn-feedback-more').addEventListener('click', () => {
+        state.moreDetailOpen = !state.moreDetailOpen;
+        renderAll();
+      });
+
+      // Navigation & filters
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          resetQuestionDrawers();
+          renderAll();
+        }
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        const filtered = getFilteredQuestions();
+        if (state.currentIndex < filtered.length - 1) {
+          state.currentIndex++;
+          resetQuestionDrawers();
+        } else {
+          state.view = 'summary';
+        }
+        renderAll();
+      });
+
+      document.getElementById('btn-shuffle').addEventListener('click', () => {
+        state.shuffled = !state.shuffled;
+        state.order = state.shuffled
+          ? shuffleArray(QUESTIONS.map(q => q.id))
+          : QUESTIONS.map(q => q.id);
+        state.currentIndex = 0;
+        state.view = 'quiz';
+        resetQuestionDrawers();
+        renderAll();
+      });
+
+      document.getElementById('btn-nav-toggle').addEventListener('click', () => {
+        state.navOpen = !state.navOpen;
+        renderNavGrid(getFilteredQuestions());
+      });
+
+      document.getElementById('btn-summary').addEventListener('click', () => {
+        state.view = state.view === 'summary' ? 'quiz' : 'summary';
+        renderAll();
+      });
+
+      document.getElementById('btn-back-quiz').addEventListener('click', () => {
+        state.view = 'quiz';
+        renderAll();
+      });
+
+      document.getElementById('btn-practice-wrong').addEventListener('click', () => {
+        state.category = '全部';
+        state.wrongOnly = true;
+        state.currentIndex = 0;
+        state.view = 'quiz';
+        resetQuestionDrawers();
+        renderAll();
+      });
+
+      document.getElementById('btn-wrong-only').addEventListener('click', () => {
+        state.wrongOnly = !state.wrongOnly;
+        if (state.wrongOnly) state.category = '全部';
+        state.currentIndex = 0;
+        state.view = 'quiz';
+        resetQuestionDrawers();
+        renderAll();
+      });
+
+      document.getElementById('btn-clear-filter').addEventListener('click', () => {
+        state.category = '全部';
+        state.wrongOnly = false;
+        state.currentIndex = 0;
+        state.view = 'quiz';
+        resetQuestionDrawers();
+        renderAll();
+      });
+
+      document.getElementById('btn-reset-ask').addEventListener('click', () => {
+        const modeName = state.mode === 'original' ? '「老師原題作答」' : '「抓錯診斷模式」';
+        document.getElementById('reset-confirm-text').textContent = `確定要清空${modeName}的所有作答紀錄嗎？`;
+        document.getElementById('reset-confirm-bar').classList.remove('hidden');
+      });
+      document.getElementById('btn-reset-cancel').addEventListener('click', () => {
+        document.getElementById('reset-confirm-bar').classList.add('hidden');
+      });
+      document.getElementById('btn-reset-yes').addEventListener('click', () => {
+        state.answersByMode[state.mode] = {};
+        state.streakByMode[state.mode] = 0;
+        state.wrongOnly = false;
+        state.currentIndex = 0;
+        resetQuestionDrawers();
+        saveState();
+        document.getElementById('reset-confirm-bar').classList.add('hidden');
+        renderAll();
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'quiz') return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        const filtered = getFilteredQuestions();
+        if (filtered.length === 0) return;
+        const q = filtered[state.currentIndex];
+        const options = getOptions(q);
+        const ans = getModeAnswers();
+
+        if (['1', '2', '3', '4', '5'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (ans[q.id] === undefined && idx >= 0 && idx < options.length) {
+            handleAnswer(q, idx);
+          }
+        } else if (e.key === 'h' || e.key === 'H') {
+          state.hintOpen = !state.hintOpen;
+          if (!state.hintOpen) state.conceptOpen = false;
+          renderHints(q);
+        } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+          if (state.currentIndex < filtered.length - 1) {
+            state.currentIndex++;
+            resetQuestionDrawers();
+            renderAll();
+          } else if (e.key === 'Enter' && ans[q.id] !== undefined) {
+            state.view = 'summary';
+            renderAll();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            resetQuestionDrawers();
+            renderAll();
+          }
+        }
+      });
+
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
